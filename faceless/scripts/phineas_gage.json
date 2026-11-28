@@ -1,0 +1,367 @@
+{
+ "title": "Phineas Gage (1848)",
+ "style": "fast",
+ "gap": 0.1,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "say": "This iron rod went straight through his head... and he lived.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/gage/dag2.jpg",
+   "f0": [
+    0.8,
+    0.35
+   ],
+   "f1": [
+    0.55,
+    0.3
+   ],
+   "zoom": [
+    1.7,
+    1.15
+   ],
+   "banner": "REAL PHOTO \u00b7 1850s"
+  },
+  {
+   "say": "Vermont, 1848. Phineas Gage, a 25-year-old railroad foreman, was packing gunpowder into a rock.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "gg_blast",
+   "mode": "prep"
+  },
+  {
+   "say": "The iron struck a spark. The powder exploded, and the rod shot out like a rocket.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "gg_blast",
+   "mode": "fire"
+  },
+  {
+   "say": "It entered under his left cheekbone, passed behind his eye, and burst out the top of his skull.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/gage/skull1868.jpg",
+   "f0": [
+    0.5,
+    0.52
+   ],
+   "f1": [
+    0.5,
+    0.48
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "trace": [
+    [
+     0.638,
+     0.93
+    ],
+    [
+     0.566,
+     0.672
+    ],
+    [
+     0.49,
+     0.45
+    ],
+    [
+     0.413,
+     0.21
+    ],
+    [
+     0.36,
+     0.066
+    ]
+   ],
+   "trace_t": [
+    0.3,
+    2.6
+   ],
+   "marks": [
+    {
+     "at": [
+      0.566,
+      0.672
+     ],
+     "label": "IN: LEFT CHEEK",
+     "side": -1,
+     "t": 0.9
+    },
+    {
+     "at": [
+      0.49,
+      0.45
+     ],
+     "label": "BEHIND LEFT EYE",
+     "side": -1,
+     "t": 1.7
+    },
+    {
+     "at": [
+      0.415,
+      0.21
+     ],
+     "label": "OUT: TOP OF SKULL",
+     "side": 1,
+     "t": 2.5
+    }
+   ]
+  },
+  {
+   "say": "The rod landed about 80 feet away.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "gg_flight"
+  },
+  {
+   "say": "Yet within minutes, Gage was sitting up and talking.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/gage/boston_post.jpg",
+   "f0": [
+    0.25,
+    0.15
+   ],
+   "f1": [
+    0.27,
+    0.25
+   ],
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "banner": "\"HORRIBLE ACCIDENT\" \u00b7 1848"
+  },
+  {
+   "say": "He even told the doctor: here is business enough for you.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/gage/dag2.jpg",
+   "f0": [
+    0.42,
+    0.3
+   ],
+   "f1": [
+    0.42,
+    0.28
+   ],
+   "zoom": [
+    2.0,
+    2.3
+   ],
+   "banner": "\"BUSINESS ENOUGH FOR YOU\""
+  },
+  {
+   "say": "He survived, but lost his left eye, and part of his left frontal lobe.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "gg_brain",
+   "mode": "injury"
+  },
+  {
+   "say": "Friends said his personality changed so much, he was no longer Gage.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/gage/bigelow2.png",
+   "f0": [
+    0.3,
+    0.45
+   ],
+   "f1": [
+    0.36,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "\"NO LONGER GAGE\""
+  },
+  {
+   "say": "His case helped prove that the front of the brain shapes who we are.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "gg_brain",
+   "mode": "lesson"
+  },
+  {
+   "say": "He later drove stagecoaches in Chile, and died in 1860, at just 36.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/gage/death_notice.jpg",
+   "f0": [
+    0.5,
+    0.86
+   ],
+   "f1": [
+    0.55,
+    0.86
+   ],
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "banner": "DIED MAY 21, 1860 \u00b7 AGE 36"
+  },
+  {
+   "say": "Today, his skull and that iron rod are kept at Harvard. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/gage/warren.jpg",
+   "f0": [
+    0.75,
+    0.62
+   ],
+   "f1": [
+    0.75,
+    0.74
+   ],
+   "zoom": [
+    1.4,
+    1.9
+   ],
+   "banner": "HARVARD \u00b7 WARREN MUSEUM"
+  }
+ ]
+}

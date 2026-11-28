@@ -1834,6 +1834,157 @@ def tl_virus(d, t, dur, sc, img):
         d.rounded_rectangle([cx - 330 * p, VY0 - 70, cx + 330 * p, VY0 + 20], 26, fill=(60, 150, 80))
         if p > 0.8: text_c(d, (cx, VY0 - 25), 'TULIP BREAKING VIRUS', font('anton', 52), CREAM)
 
+def cine_marks(img, sc, lt, I2S):
+    """Overlays on a cinema picture: a glowing path traced along points, and labelled pointers."""
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = SD(ImageDraw.Draw(lay))
+    tr = sc.get('trace')
+    if tr:
+        t0, t1 = sc.get('trace_t', (0.4, 1.8)); k = ease((lt - t0) / (t1 - t0))
+        pts = [I2S(*q) for q in tr]
+        seg = list(zip(pts, pts[1:])); L = [math.dist(a, b) for a, b in seg]; tot = sum(L) * k; acc = 0; drawn = [pts[0]]
+        for (a, b), l in zip(seg, L):
+            if acc + l <= tot: drawn.append(b); acc += l
+            else:
+                u = (tot - acc) / l; drawn.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); break
+        if k > 0 and len(drawn) > 1:
+            for w_, a_ in ((46, 50), (30, 90), (16, 200)):
+                d.line(drawn, fill=(255, 120, 40, a_), width=w_, joint='curve')
+            hx, hy = drawn[-1]; r = 22 + 6 * math.sin(lt * 14)
+            d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(255, 236, 190, 255))
+    for m in sc.get('marks', []):
+        p = back((lt - m.get('t', 1.0)) / 0.35)
+        if p <= 0.02: continue
+        x, y = I2S(*m['at']); side = m.get('side', 1); lx = x + side * 150; ly = y + m.get('dy', 0)
+        d.ellipse([x - 16, y - 16, x + 16, y + 16], outline=(255, 236, 190, 255), width=6)
+        d.line([(x + side * 16, y), (lx, ly)], fill=(255, 236, 190, 255), width=5)
+        f = font('anton', 46); tw = d.textlength(m['label'], font=f) * p
+        bx0, bx1 = (lx, lx + tw + 40) if side > 0 else (lx - tw - 40, lx)
+        d.rounded_rectangle([bx0, ly - 38, bx1, ly + 38], 20, fill=RED + (240,))
+        if p > 0.8: d.text(((bx0 + bx1) / 2, ly), m['label'], font=f, fill=CREAM + (255,), anchor='mm')
+    img.alpha_composite(lay)
+
+# ----- Phineas Gage (1848): blast hole, flight of the iron, the brain -----
+def tamping_iron(d, x, y_top, length, ang=0.0, w=16):
+    """The tapered iron: blunt end at the bottom, a point at the top; ang tilts it (radians)."""
+    dx, dy = math.sin(ang), -math.cos(ang); nx, ny = -dy, dx
+    bx, by = x - dx * length, y_top - dy * length
+    tip = (x + dx * 0, y_top)
+    pts = [(bx + nx * w, by + ny * w), (bx + dx * length * 0.7 + nx * w * 0.8, by + dy * length * 0.7 + ny * w * 0.8), tip,
+           (bx + dx * length * 0.7 - nx * w * 0.8, by + dy * length * 0.7 - ny * w * 0.8), (bx - nx * w, by - ny * w)]
+    d.polygon(pts, fill=(52, 46, 42)); d.line([pts[0], pts[1], tip], fill=(150, 140, 128), width=4)
+
+def rock_section(d, top, bot):
+    bands = [(150, 118, 84), (128, 98, 70), (160, 128, 92), (118, 90, 64), (140, 108, 78)]
+    h = (bot - top) / len(bands)
+    for i, c in enumerate(bands):
+        y0 = top + i * h
+        d.polygon([(40, y0 + math.sin(i) * 12), (W - 40, y0 - math.cos(i) * 10), (W - 40, y0 + h + 8), (40, y0 + h + 8)], fill=mix(c, BG0, 0.15))
+    rng = random.Random(6)
+    for _ in range(60):
+        x, y = rng.uniform(60, W - 60), rng.uniform(top + 20, bot - 10); r = rng.uniform(4, 12)
+        d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=mix((100, 76, 52), BG0, 0.2))
+
+def gg_blast(d, t, dur, sc, img):
+    top, bot = VY0 + 260, VY1 + 60; cx = W / 2
+    d.rectangle([40, VY0 - 60, W - 40, top], fill=mix(BG0, (120, 140, 160), 0.25))
+    rock_section(d, top, bot)
+    hole_top, hole_bot = top, bot - 30
+    d.rectangle([cx - 34, hole_top, cx + 34, hole_bot], fill=(30, 22, 16))
+    pw_top = hole_bot - 190
+    rng = random.Random(3)
+    for _ in range(140):
+        x, y = rng.uniform(cx - 28, cx + 28), rng.uniform(pw_top, hole_bot - 4); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(18, 16, 14) if rng.random() < 0.7 else (70, 66, 60))
+    d.line([(cx + 10, pw_top - 20), (cx + 26, top - 30), (cx + 120, top - 70)], fill=(200, 180, 120), width=5)
+    lab = lambda x, y, txt, side=1: (d.line([(x, y), (x + side * 120, y)], fill=CREAM, width=4), text_c(d, (x + side * 230, y), txt, font('anton', 46), CREAM, stroke=5))
+    if sc.get('mode', 'prep') == 'prep':
+        bob = abs(math.sin(t * 5)) * 70 * min(1, t / 0.6)
+        tip_y = pw_top - 10 - bob
+        tamping_iron(d, cx, tip_y - 560, 560, w=22)
+        hx = cx - 150; person(d, hx, top - 40, 3.2, SIL); d.line([(hx + 30, top - 170), (cx - 10, tip_y - 380)], fill=SIL, width=22)
+        lab(cx + 40, hole_bot - 90, 'GUNPOWDER'); lab(cx - 40, top + 80, 'ROCK', -1)
+        p = back((t - 0.8) / 0.35)
+        if p > 0.02:
+            d.rounded_rectangle([cx - 340 * p, VY0 - 40, cx + 340 * p, VY0 + 50], 24, fill=INK)
+            if p > 0.8: text_c(d, (cx, VY0 + 5), 'IRON: 3 FT 7 IN · 13 LB', font('anton', 50), GOLD)
+    else:
+        hit = 0.35
+        if t < hit: tamping_iron(d, cx, pw_top - 10 - 560, 560, w=22)
+        else:
+            k = (t - hit) / 0.5
+            y = pw_top - 570 - k * 2600
+            for j in range(6): d.line([(cx - 20 + j * 8, y + 560 + j * 30), (cx - 20 + j * 8, y + 900 + j * 60)], fill=(255, 220, 150), width=4)
+            tamping_iron(d, cx, y, 560, w=22)
+            fr = ease((t - hit) / 1.6)
+            puff_cloud(d, cx, top - 60 - 200 * fr, t, n=16, spread=200 + 380 * fr, col=mix((120, 110, 100), BG0, 0.2))
+            for i in range(14):
+                a = math.pi + (i + 0.5) / 14 * math.pi; r0, r1 = 60 + 200 * fr, 160 + 620 * fr
+                d.line([(cx + math.cos(a) * r0, top + math.sin(a) * r0 * 0.8), (cx + math.cos(a) * r1, top + math.sin(a) * r1 * 0.8)], fill=mix((255, 200, 90), BG0, fr * 0.7), width=int(18 * (1 - fr * 0.7)))
+            rr = 140 * (1 - fr * 0.6); d.ellipse([cx - rr, top - rr, cx + rr, top + rr * 0.4], fill=mix((255, 240, 200), (230, 90, 40), fr))
+            rng = random.Random(9)
+            for i in range(24):
+                a = rng.uniform(math.pi * 1.05, math.pi * 1.95); v = rng.uniform(300, 900) * fr
+                x, y2 = cx + math.cos(a) * v, top + math.sin(a) * v + 600 * fr * fr
+                d.polygon([(x, y2 - 12), (x + 14, y2), (x, y2 + 10), (x - 12, y2)], fill=(120, 96, 70))
+            if t - hit < 0.12: d.rectangle([40, VY0 - 120, W - 40, VY1 + 90], fill=(255, 248, 230))
+            p = back((t - hit - 0.15) / 0.3)
+            if p > 0.02: text_c(d, (cx, VY0 + 60), 'BOOM', font('anton', 200 * p), RED, stroke=8)
+        p = back((t - 0.05) / 0.3)
+        if p > 0.02 and t < hit + 0.1: text_c(d, (cx + 160, pw_top - 40), 'SPARK!', font('anton', 70 * p), GOLD, stroke=5)
+
+def gg_flight(d, t, dur, sc, img):
+    gy = VY1 - 170; x0, x1 = 170, W - 150
+    d.rectangle([40, gy, W - 40, gy + 60], fill=mix(BG1, (90, 110, 60), 0.5))
+    person(d, x0, gy - 40, 3.0, SIL)
+    k = ease(t / 1.6); x = x0 + (x1 - x0) * k; y = gy - 40 - math.sin(k * math.pi) * 560
+    ang = math.atan2(-(math.cos(k * math.pi) * 560 * math.pi) / (x1 - x0), 1) + math.pi / 2 if k < 1 else math.pi / 2 + 0.25
+    if k >= 1: tamping_iron(d, x1 + 130, gy - 30, 300, ang=1.3, w=13)
+    else:
+        for j in range(1, 10):
+            kk = max(0, k - j * 0.02); xx = x0 + (x1 - x0) * kk; yy = gy - 40 - math.sin(kk * math.pi) * 560
+            d.ellipse([xx - 6, yy - 6, xx + 6, yy + 6], fill=mix(GOLD, BG0, j / 10))
+        tamping_iron(d, x + 75 * math.cos(ang - math.pi / 2), y + 75 * math.sin(ang - math.pi / 2), 300, ang=ang, w=13)
+    m = ease((t - 1.5) / 0.6)
+    if m > 0:
+        y_ = gy + 90; d.line([(x0, y_), (x0 + (x1 - x0) * m, y_)], fill=GOLD, width=8)
+        for i in range(9):
+            if i / 8 <= m: d.line([(x0 + (x1 - x0) * i / 8, y_ - 16), (x0 + (x1 - x0) * i / 8, y_ + 16)], fill=GOLD, width=5)
+        if m > 0.9: text_c(d, (W / 2, y_ - 70), 'ABOUT 80 FEET  (25 M)', font('anton', 64), CREAM, stroke=6)
+
+BRAIN = [(-0.98, 0.1), (-0.95, -0.25), (-0.8, -0.55), (-0.55, -0.78), (-0.2, -0.9), (0.15, -0.88), (0.5, -0.75), (0.78, -0.5), (0.95, -0.18), (0.98, 0.15),
+         (0.88, 0.38), (0.62, 0.45), (0.35, 0.48), (0.1, 0.56), (-0.12, 0.62), (-0.38, 0.6), (-0.62, 0.5), (-0.85, 0.36)]
+def gg_brain(d, t, dur, sc, img):
+    cx, cy, rx, ry = W / 2 + 20, VY0 + 390, 380, 260
+    P = lambda u, v: (cx + u * rx, cy + v * ry)
+    d.ellipse([cx + 0.45 * rx, cy + 0.35 * ry, cx + 0.95 * rx, cy + 0.85 * ry], fill=(200, 150, 140))              # cerebellum
+    d.polygon([P(0.18, 0.5), P(0.38, 0.5), P(0.34, 1.15), P(0.22, 1.15)], fill=(190, 140, 130))                   # brainstem
+    d.polygon([P(*q) for q in BRAIN], fill=(232, 178, 166), outline=(150, 96, 90), width=6)
+    pulse = 0.5 + 0.5 * math.sin(t * 5); a = ease((t - 0.3) / 0.6)
+    front = [(-0.98, 0.1), (-0.95, -0.25), (-0.8, -0.55), (-0.55, -0.78), (-0.2, -0.9), (-0.05, -0.89), (-0.12, -0.4), (-0.2, 0.0), (-0.3, 0.3), (-0.38, 0.6), (-0.62, 0.5), (-0.85, 0.36)]
+    d.polygon([P(*q) for q in front], fill=mix((232, 178, 166), (220, 50, 40), a * (0.55 + 0.25 * pulse)))
+    rng = random.Random(12)
+    for _ in range(26):                                                                    # folds
+        u, v = rng.uniform(-0.8, 0.8), rng.uniform(-0.7, 0.35)
+        if (u / 0.95) ** 2 + (v / 0.85) ** 2 > 0.8: continue
+        pts = []
+        for j in range(7):
+            pts.append(P(u + j * 0.05 * math.cos(rng.uniform(-1, 1)), v + math.sin(j * 1.3 + u * 5) * 0.05)); 
+        d.line(pts, fill=(170, 110, 100), width=5, joint='curve')
+    d.line([P(-0.05, -0.89), P(-0.12, -0.4), P(-0.2, 0.0), P(-0.3, 0.3)], fill=(140, 80, 74), width=7)          # central sulcus
+    if sc.get('mode', 'injury') == 'injury':
+        k = ease((t - 0.8) / 1.0)
+        a0, a1 = P(-0.62, 1.05), P(-0.38, -1.25)
+        if k > 0:
+            e = (a0[0] + (a1[0] - a0[0]) * k, a0[1] + (a1[1] - a0[1]) * k)
+            d.line([a0, e], fill=(52, 46, 42), width=26); d.line([a0, e], fill=(120, 110, 100), width=6)
+        lbl = 'LEFT FRONTAL LOBE'
+    else:
+        lbl = 'PERSONALITY · SELF-CONTROL'
+    p = back((t - 0.5) / 0.35)
+    if p > 0.02:
+        d.rounded_rectangle([W / 2 - 400 * p, VY0 + 10, W / 2 + 400 * p, VY0 + 100], 26, fill=RED)
+        if p > 0.8: text_c(d, (W / 2, VY0 + 55), lbl, font('anton', 52), CREAM)
+    text_c(d, P(-0.85, 0.78), '< FRONT', font('anton', 44), CREAM, stroke=4)
+
 def pig_war_visual(d, kind, t, dur, sc, img=None):
     cx, ground = W / 2, VY1 - 40
     if kind == 'pig_pw_garden':
@@ -3209,6 +3360,8 @@ def visual(d, kind, t, dur, img, sc=None):
                 person(d, cx, y0 + 330, 2.6, ROBE_W)
                 d.polygon([(cx - 40, y0 + 160), (cx - 30, y0 + 70), (cx, y0 + 40), (cx + 30, y0 + 70), (cx + 40, y0 + 160)], fill=GOLD)
             for i in range(7): d.rectangle([x0 + 20 + i * 64, y0, x0 + 34 + i * 64, y0 + 360 * p], fill=STEEL)
+    elif kind.startswith('gg_'):
+        {'gg_blast': gg_blast, 'gg_flight': gg_flight, 'gg_brain': gg_brain}[kind](d, t, dur, sc or {}, img)
     elif kind.startswith('tl_'):
         {'tl_chart': tl_chart, 'tl_coins': tl_coins, 'tl_scale': tl_scale, 'tl_virus': tl_virus}[kind](d, t, dur, sc or {}, img)
     elif kind.startswith('pig_'):
@@ -3377,6 +3530,7 @@ def cinema(img, sc, lt, tt):
     cw = min(sw, sh * ar) / z; ch = cw / ar
     cx_ = min(max(fx * sw, cw / 2), sw - cw / 2); cy_ = min(max(fy * sh, ch / 2), sh - ch / 2)
     frame = src.crop((int(cx_ - cw / 2), int(cy_ - ch / 2), int(cx_ + cw / 2), int(cy_ + ch / 2))).resize((RW, RH), Image.BICUBIC)
+    I2S = lambda fx, fy: ((fx * sw - (cx_ - cw / 2)) / cw * FW, (fy * sh - (cy_ - ch / 2)) / ch * FH)
     if sc.get('shake'):
         sh = int(math.sin(lt * 47) * 10 * S * sc['shake']); frame = frame.transform(frame.size, Image.AFFINE, (1, 0, sh, 0, 1, int(math.cos(lt * 39) * 8 * S * sc['shake'])))
     img.paste(frame, (0, 0))
@@ -3386,6 +3540,7 @@ def cinema(img, sc, lt, tt):
     if BOKEH: bokeh(img, tt)
     vig, grains = cine_overlays()
     img.alpha_composite(vig); img.alpha_composite(grains[int(tt * 24) % len(grains)])
+    if sc.get('trace') or sc.get('marks'): cine_marks(img, sc, lt, I2S)
     if sc.get('stamp'):
         p = back((lt - 0.35) / 0.35)
         if p > 0.02: img.alpha_composite(stamp(sc['stamp'], p), (int((W / 2 - 330) * S), int(1050 * S)))

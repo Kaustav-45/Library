@@ -110,6 +110,42 @@ def load_wav(path, with_start=False):
     return (out, st / SR) if with_start else out
 
 _kokoro = None
+PRON = {}       # word -> respelling used only for the voice (captions keep the real spelling)
+SMOOTH = False  # speak whole sentences (natural intonation) instead of clause by clause
+
+def _speech_bounds(a, sr):
+    env = envelope(a, int(sr * 0.01)); th = max(env.max() * 0.04, 1e-4); idx = np.where(env > th)[0]
+    return (idx[0], idx[-1] + 1) if len(idx) else (0, len(a))
+
+def _pauses(a, sr, k):
+    """The k longest silent gaps (>=70 ms) inside speech, as sample midpoints in order."""
+    env = envelope(a, int(sr * 0.012)); th = env.max() * 0.035; quiet = env < th
+    s0, s1 = _speech_bounds(a, sr); gaps = []; i = s0
+    while i < s1:
+        if quiet[i]:
+            j = i
+            while j < s1 and quiet[j]: j += 1
+            if j - i >= int(sr * 0.07): gaps.append((j - i, (i + j) // 2))
+            i = j
+        else: i += 1
+    return sorted(m for _, m in sorted(gaps, reverse=True)[:k]) if len(gaps) >= k else None
+
+_ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def _two(n):
+    if n < 20: return _ONES[n]
+    return _TENS[n // 10] + ('' if n % 10 == 0 else '-' + _ONES[n % 10])
+def say_years(txt):
+    """Read years the way people say them: 1928 -> nineteen twenty-eight, 1920s -> nineteen twenties, 1905 -> nineteen oh five."""
+    def year(m):
+        hi, lo, plural = int(m.group(1)), int(m.group(2)), m.group(3)
+        if plural:
+            if lo == 0: return _two(hi) + ' hundreds'
+            t = _two(lo); return _two(hi) + ' ' + (t[:-1] + 'ies' if t.endswith('y') else t + 's')
+        if lo == 0: return _two(hi) + ' hundred'
+        return _two(hi) + ' ' + ('oh ' + _ONES[lo] if lo < 10 else _two(lo))
+    return re.sub(r"\b(1[0-9])([0-9]{2})(s?)\b(?![,.]?\d)", year, txt)
+
 def tts(text, voice, speed, path):
     """voice "kokoro:<name>" uses the Kokoro neural voice (natural sounding, speed is a
     multiplier like 1.0); any other voice name uses espeak-ng (speed in words per minute)."""
@@ -121,7 +157,31 @@ def tts(text, voice, speed, path):
             _kokoro = Kokoro(os.path.join(d, 'kokoro-v1.0.onnx'), os.path.join(d, 'voices-v1.0.bin'))
         import soundfile as sf
         v = voice.split(':', 1)[1]
-        say = lambda txt: _kokoro.create(txt, voice=v, speed=float(speed), lang='en-us')[0]
+        spoken = lambda txt: say_years(re.sub(r"[A-Za-z']+", lambda m: PRON.get(m.group(0), m.group(0)), txt))
+        say = lambda txt: _kokoro.create(spoken(txt), voice=v, speed=float(speed), lang='en-us')[0]
+        if SMOOTH:
+            # Whole sentences keep a natural melody. Word times come from each word's own length,
+            # anchored to the real pauses the voice makes at commas.
+            sr = 24000; sents = [c for c in re.split(r'(?<=[.?!])\s+', text.strip()) if c]
+            parts, times, pos = [], [], 0
+            for si, sent in enumerate(sents):
+                a = say(sent).astype(np.float32); b0, b1 = _speech_bounds(a, sr)
+                a = a[max(0, b0 - int(sr * 0.02)):b1 + int(sr * 0.06)]; off = min(b0, int(sr * 0.02))
+                f = int(sr * 0.012); a[:f] *= np.linspace(0, 1, f); a[-f * 3:] *= np.linspace(1, 0, f * 3)
+                ws = sent.split(); wl = np.array([len(say(w)) for w in ws], float)
+                breaks = [j for j, w in enumerate(ws[:-1]) if w[-1] in ',;:']
+                cuts = _pauses(a, sr, len(breaks)) if breaks else []
+                groups = [(0, len(ws))] if not cuts else list(zip([0] + [j + 1 for j in breaks], [j + 1 for j in breaks] + [len(ws)]))
+                seg_edges = [0] + (cuts or []) + [len(a)]
+                for (g0, g1), (e0, e1) in zip(groups, zip(seg_edges, seg_edges[1:])):
+                    s0, s1 = _speech_bounds(a[e0:e1], sr); s0 += e0; s1 += e0
+                    w_ = wl[g0:g1] / wl[g0:g1].sum() * (s1 - s0); ed = s0 + np.concatenate([[0], np.cumsum(w_)])
+                    times += [((pos + ed[j]) / sr, (pos + ed[j + 1]) / sr) for j in range(g1 - g0)]
+                parts.append(a); pos += len(a)
+                if si < len(sents) - 1:
+                    pause = int(sr * 0.26); parts.append(np.zeros(pause, np.float32)); pos += pause
+            sf.write(path, np.concatenate(parts), sr)
+            return times
         # Speak clause by clause so every pause is known, and time each word inside a clause by
         # how long that word takes on its own. This keeps the captions in step with the voice.
         clauses = [c for c in re.split(r'(?<=[,.;:?!])\s+', text.strip()) if c]
@@ -1985,6 +2045,178 @@ def gg_brain(d, t, dur, sc, img):
         if p > 0.8: text_c(d, (W / 2, VY0 + 55), lbl, font('anton', 52), CREAM)
     text_c(d, P(-0.85, 0.78), '< FRONT', font('anton', 44), CREAM, stroke=4)
 
+# ----- the Radium Girls (1917-1938): glowing paint, the brush, bones, the courts -----
+RAD = (150, 255, 150)
+_glows = {}
+def glow_at(img, d, x, y, r, a=1.0, col=RAD):
+    """Composite a soft radioactive-green glow centred on layout point (x, y)."""
+    R = max(4, int(r * S)); key = (R, col)
+    if key not in _glows:
+        yy, xx = np.mgrid[-R:R, -R:R].astype(np.float32); f = np.clip(1 - np.sqrt(xx ** 2 + yy ** 2) / R, 0, 1) ** 2.2
+        g = np.zeros((2 * R, 2 * R, 4), np.uint8); g[..., :3] = col; g[..., 3] = (f * 255).astype(np.uint8); _glows[key] = Image.fromarray(g, 'RGBA')
+    im = _glows[key]
+    if a < 0.99: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * max(0, min(1, a)))))
+    px, py = (d.p((x, y)) if d is not None else (x * S, y * S))
+    img.alpha_composite(im, (int(px - R), int(py - R)))
+
+def glow_text(img, d, xy, txt, f, a=1.0):
+    """Luminous paint lettering: a blurred halo under crisp pale-green strokes."""
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = SD(ImageDraw.Draw(lay), d.ox, d.oy)
+    text_c(ld, xy, txt, f, RAD + (int(255 * a),), stroke=int(10 * a), sfill=RAD + (int(160 * a),))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(10 * S)))
+    text_c(d, xy, txt, f, mix(RAD, (255, 255, 255), 0.5))
+
+def watch_face(img, d, cx, cy, r, painted, t, brush=None):
+    d.ellipse([cx - r - 34, cy - r - 34, cx + r + 34, cy + r + 34], fill=(150, 116, 50)); d.ellipse([cx - r - 20, cy - r - 20, cx + r + 20, cy + r + 20], fill=(212, 172, 84))
+    d.rounded_rectangle([cx - 40, cy - r - 80, cx + 40, cy - r - 24], 12, fill=(190, 150, 70))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(16, 20, 18))
+    glow_at(img, d, cx, cy, r * 1.3, 0.12 + 0.1 * painted)
+    for i in range(12):
+        a = math.radians(i * 30 - 60); x, y = cx + math.cos(a) * r * 0.78, cy + math.sin(a) * r * 0.78
+        num = str((i + 2) % 12 + 1) if False else str(i + 1)
+        k = min(1, max(0, painted * 12 - i))
+        if k > 0: glow_text(img, d, (x, y), num, font('anton', int(r * 0.24)), k)
+    ang_h, ang_m = math.radians(t * 6 - 90), math.radians(t * 70 - 90)
+    d.line([(cx, cy), (cx + math.cos(ang_h) * r * 0.45, cy + math.sin(ang_h) * r * 0.45)], fill=mix(RAD, (40, 60, 40), 0.3), width=14)
+    d.line([(cx, cy), (cx + math.cos(ang_m) * r * 0.7, cy + math.sin(ang_m) * r * 0.7)], fill=mix(RAD, (40, 60, 40), 0.3), width=8)
+    d.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=(212, 172, 84))
+    if brush:
+        bx, by = brush; d.line([(bx, by), (bx + 210, by - 260)], fill=(120, 80, 40), width=14); d.polygon([(bx - 8, by + 4), (bx + 10, by - 10), (bx + 26, by - 34), (bx + 4, by - 20)], fill=RAD)
+        glow_at(img, d, bx, by, 60, 0.9)
+
+def woman_profile(d, x, y, s, col):
+    """A side-on head and shoulders facing right, with a 1920s bob."""
+    P = lambda u, v: (x + u * s, y + v * s)
+    face = [(0, -150), (40, -146), (70, -120), (82, -86), (78, -60), (96, -40), (84, -30), (88, -14), (80, -6), (84, 6), (70, 22), (50, 30), (40, 60), (-30, 70), (-60, 20), (-70, -60), (-50, -130)]
+    d.polygon([P(*q) for q in face], fill=col)
+    d.polygon([P(-30, 60), (P(40, 60)), P(110, 130), P(140, 230), P(-160, 230), P(-130, 120)], fill=col)
+    hair = [(-80, -60), (-84, -120), (-50, -175), (10, -186), (60, -170), (86, -130), (70, -118), (30, -136), (-10, -120), (-30, -40), (-60, 0), (-90, -10)]
+    d.polygon([P(*q) for q in hair], fill=mix(col, (0, 0, 0), 0.5))
+    return P(86, 2)                                                                # the lips
+
+def rg_dial(d, t, dur, sc, img):
+    cx, cy, r = W / 2, VY0 + 330, 300
+    painted = ease(t / max(dur * 0.8, 1.5))
+    i = min(11, int(painted * 12)); a = math.radians(i * 30 - 60)
+    bx, by = cx + math.cos(a) * r * 0.78 + 20, cy + math.sin(a) * r * 0.78 - 10
+    watch_face(img, d, cx, cy, r, painted, t, brush=(bx, by) if painted < 1 else None)
+
+def rg_lip(d, t, dur, sc, img):
+    lips = woman_profile(d, 230, VY0 + 420, 1.55, SIL)
+    pot = (720, VY1 - 80); dial = (820, VY0 + 380)
+    d.rounded_rectangle([pot[0] - 70, pot[1] - 90, pot[0] + 70, pot[1]], 14, fill=(170, 170, 160)); d.ellipse([pot[0] - 70, pot[1] - 104, pot[0] + 70, pot[1] - 76], fill=RAD)
+    glow_at(img, d, pot[0], pot[1] - 90, 110, 0.8)
+    d.ellipse([dial[0] - 120, dial[1] - 120, dial[0] + 120, dial[1] + 120], fill=(212, 172, 84)); d.ellipse([dial[0] - 100, dial[1] - 100, dial[0] + 100, dial[1] + 100], fill=(16, 20, 18))
+    cyc = 1.5; ph = (t % cyc) / cyc; stops = [(lips[0] + 30, lips[1]), (pot[0], pot[1] - 100), (dial[0] - 40, dial[1] - 20)]
+    seg = int(ph * 3); u = ease((ph * 3) % 1 / 0.6)
+    a_, b_ = stops[seg], stops[(seg + 1) % 3]; tip = (a_[0] + (b_[0] - a_[0]) * u, a_[1] + (b_[1] - a_[1]) * u - math.sin(u * math.pi) * 90)
+    d.line([tip, (tip[0] + 150, tip[1] + 210)], fill=(120, 80, 40), width=14); d.ellipse([tip[0] - 12, tip[1] - 12, tip[0] + 12, tip[1] + 12], fill=RAD)
+    glow_at(img, d, tip[0], tip[1], 70, 0.9)
+    if t > cyc * 0.33: glow_at(img, d, lips[0] + 6, lips[1], 46, min(1, t / 3) * 0.8)
+    labels = ['LIP', 'DIP', 'PAINT']; cur = seg
+    for j, lb in enumerate(labels):
+        x = 250 + j * 290; on = j == (cur + 1) % 3 if u > 0.9 else j == cur
+        d.rounded_rectangle([x - 115, VY0 + 10, x + 115, VY0 + 100], 24, fill=RED if on else mix(BG0, INK, 0.4))
+        text_c(d, (x, VY0 + 55), lb, font('anton', 60), CREAM)
+        if j < 2: text_c(d, (x + 145, VY0 + 55), '>', font('anton', 60), GOLD)
+
+def rg_smile(d, t, dur, sc, img):
+    cx, cy = W / 2, VY0 + 330; k = ease((t - 0.3) / 1.2)
+    d.ellipse([cx - 360, cy - 300, cx + 360, cy + 330], fill=mix(BG0, SIL, 0.6))
+    d.chord([cx - 250, cy - 120, cx + 250, cy + 220], 0, 180, fill=(120, 30, 40)) if hasattr(d, 'chord') else d.pieslice([cx - 250, cy - 120, cx + 250, cy + 220], 0, 180, fill=(120, 30, 40))
+    for i in range(8):
+        x = cx - 210 + i * 60; h = 70 - abs(i - 3.5) * 8
+        d.rounded_rectangle([x - 26, cy + 50, x + 26, cy + 50 + h], 10, fill=mix((240, 236, 220), RAD, k))
+        if k > 0: glow_at(img, d, x, cy + 80, 70, 0.45 * k)
+    d.polygon([(cx - 260, cy + 50), (cx, cy + 20), (cx + 260, cy + 50), (cx + 200, cy + 40), (cx, cy + 36), (cx - 200, cy + 40)], fill=(170, 60, 70))
+    for i in range(5):                                                   # glowing fingernails
+        x = 140 + i * 90; y = VY1 - 40 - abs(i - 2) * 30
+        d.rounded_rectangle([x - 30, y - 120, x + 30, y + 60], 26, fill=mix(BG0, SIL, 0.5)); d.rounded_rectangle([x - 20, y - 112, x + 20, y - 60], 14, fill=mix((230, 200, 190), RAD, k))
+        if k > 0: glow_at(img, d, x, y - 86, 50, 0.5 * k)
+
+def jawbone(d, x, y, s, col):
+    P = lambda u, v: (x + u * s, y + v * s)
+    pts = [(-300, -40), (-260, -60), (-120, -30), (120, -30), (230, -70), (260, -200), (300, -230), (320, -190), (300, -60), (280, 40), (180, 80), (-200, 80), (-300, 40)]
+    d.polygon([P(*q) for q in pts], fill=col, outline=shade(col, 0.7), width=6)
+
+def rg_bone(d, t, dur, sc, img):
+    cx, cy = W / 2, VY0 + 430; mode = sc.get('mode', 'absorb')
+    bone = (232, 224, 200); k = ease(t / max(dur * 0.8, 1.5))
+    jawbone(d, cx, cy, 1.25, mix(bone, RAD, 0.35 * k if mode == 'absorb' else 0.4))
+    rng = random.Random(2)
+    for i in range(9):
+        x = cx - 330 + i * 70; drop = 0
+        if mode == 'decay':
+            st = 0.4 + rng.random() * 1.4; drop = max(0, t - st) ** 2 * 900
+            if drop > 700: continue
+        d.rounded_rectangle([x - 26, cy - 110 + drop, x + 26, cy - 30 + drop], 12, fill=(244, 240, 228))
+    if mode == 'absorb':
+        for i in range(40):
+            st = i * 0.05; u = ease((t - st) / 1.0)
+            if u <= 0: continue
+            a = rng.uniform(0, 2 * math.pi); r0 = rng.uniform(380, 520)
+            tx, ty = cx + rng.uniform(-300, 300), cy + rng.uniform(-10, 60)
+            x, y = tx + math.cos(a) * r0 * (1 - u), ty + math.sin(a) * r0 * (1 - u) * 0.6
+            glow_at(img, d, x, y, 26, 0.9 * (1 - 0.6 * u))
+        lbl = 'BODY MISTAKES RADIUM FOR CALCIUM'
+    else:
+        glow_at(img, d, cx + 50, cy + 20, 360, 0.35 + 0.15 * math.sin(t * 5))
+        lbl = '"RADIUM JAW"'
+    p = back((t - 0.6) / 0.35)
+    if p > 0.02:
+        d.rounded_rectangle([W / 2 - 440 * p, VY0 - 30, W / 2 + 440 * p, VY0 + 60], 24, fill=RED)
+        if p > 0.8: text_c(d, (W / 2, VY0 + 15), lbl, font('anton', 50), CREAM)
+
+def rg_grave(d, t, dur, sc, img):
+    gy = VY1 - 30; cx = W / 2
+    d.rectangle([40, gy, W - 40, gy + 80], fill=mix(BG1, (60, 80, 40), 0.5))
+    if sc.get('mode', 'grave') == 'grave':
+        d.rounded_rectangle([cx - 230, gy - 440, cx + 230, gy], 200, fill=(150, 146, 140)); d.rounded_rectangle([cx - 210, gy - 420, cx + 210, gy], 190, fill=(176, 172, 164))
+        text_c(d, (cx, gy - 290), 'MOLLIE', font('anton', 80), INK); text_c(d, (cx, gy - 200), 'MAGGIA', font('anton', 80), INK); text_c(d, (cx, gy - 110), '1922', font('anton', 64), INK)
+        p = back((t - 1.0) / 0.3)
+        if p > 0.02:
+            text_c(d, (cx, VY0 + 100), 'CAUSE: "SYPHILIS"', font('anton', 76 * p), RED, stroke=6)
+            if t > 1.8: d.line([(cx - 320, VY0 + 110), (cx + 320, VY0 + 90)], fill=CREAM, width=12)
+    else:                                                                      # 1927: her bones fog a photographic plate
+        d.rectangle([cx - 330, VY0 + 40, cx + 330, VY0 + 520], fill=(30, 30, 34))
+        k = ease((t - 0.4) / 2.0)
+        bone_pts = [(cx - 230, VY0 + 300), (cx + 230, VY0 + 300)]
+        d.line(bone_pts, fill=mix((40, 40, 44), (245, 255, 245), k), width=60)
+        for ex in (-230, 230):
+            for dy in (-34, 34): d.ellipse([cx + ex - 50, VY0 + 300 + dy - 46, cx + ex + 50, VY0 + 300 + dy + 46], fill=mix((40, 40, 44), (245, 255, 245), k))
+        glow_at(img, d, cx, VY0 + 300, 360, 0.5 * k)
+        p = back((t - 0.3) / 0.3)
+        if p > 0.02:
+            d.rounded_rectangle([cx - 330 * p, VY0 - 40, cx + 330 * p, VY0 + 30], 24, fill=INK)
+            if p > 0.8: text_c(d, (cx, VY0 - 5), '1927 · PHOTO FILM TEST', font('anton', 48), GOLD)
+        if k > 0.8: text_c(d, (cx, VY0 + 610), 'RADIOACTIVE', font('anton', 110), RAD, stroke=6)
+
+def rg_win(d, t, dur, sc, img):
+    cx = W / 2; hit = 0.6; a = -0.9 * (1 - ease(t / hit)) if t < hit else 0.08 * math.sin((t - hit) * 30) * math.exp(-(t - hit) * 6)
+    bx, by = cx + 260, VY1 - 110
+    d.rounded_rectangle([cx - 260, VY1 - 60, cx + 40, VY1 - 10], 16, fill=(110, 70, 40)); d.rounded_rectangle([cx - 220, VY1 - 80, cx, VY1 - 55], 10, fill=(130, 86, 50))
+    hx, hy = bx + math.cos(a + math.pi) * 300, by + math.sin(a + math.pi) * 300 - 60
+    d.line([(bx, by), (hx, hy)], fill=(140, 90, 50), width=24)
+    d.polygon([(hx + math.cos(a + math.pi / 2) * 90 - math.cos(a) * 60, hy + math.sin(a + math.pi / 2) * 90 - math.sin(a) * 60),
+               (hx + math.cos(a + math.pi / 2) * 90 + math.cos(a) * 60, hy + math.sin(a + math.pi / 2) * 90 + math.sin(a) * 60),
+               (hx - math.cos(a + math.pi / 2) * 90 + math.cos(a) * 60, hy - math.sin(a + math.pi / 2) * 90 + math.sin(a) * 60),
+               (hx - math.cos(a + math.pi / 2) * 90 - math.cos(a) * 60, hy - math.sin(a + math.pi / 2) * 90 - math.sin(a) * 60)], fill=(120, 76, 40))
+    lines = sc.get('lines', [])
+    for i, ln in enumerate(lines):
+        p = back((t - hit - 0.1 - i * 0.35) / 0.3)
+        if p > 0.02: text_c(d, (cx, VY0 + 60 + i * 105), ln, font('anton', (96 if i == 0 else 70) * p), GOLD if i == 0 else CREAM, stroke=6)
+
+def rg_laws(d, t, dur, sc, img):
+    cx, cy = W / 2, VY0 + 260; p = back(t / 0.5) * 0.85
+    sh = [(cx, cy - 300 * p), (cx + 250 * p, cy - 210 * p), (cx + 230 * p, cy + 80 * p), (cx, cy + 300 * p), (cx - 230 * p, cy + 80 * p), (cx - 250 * p, cy - 210 * p)]
+    d.polygon(sh, fill=(52, 110, 70)); d.polygon([(x * 0.86 + cx * 0.14, y * 0.86 + cy * 0.14) for x, y in sh], outline=CREAM, width=8)
+    if p > 0.68:
+        q = ease((t - 0.5) / 0.4); d.line([(cx - 110, cy), (cx - 30, cy + 90 * q)], fill=CREAM, width=34)
+        if q >= 1: d.line([(cx - 30, cy + 90), (cx + 130, cy - 110 * ease((t - 0.9) / 0.4))], fill=CREAM, width=34)
+    for i, ln in enumerate(sc.get('lines', [])):
+        q = back((t - 1.0 - i * 0.3) / 0.3)
+        if q > 0.02: text_c(d, (cx, VY1 - 120 + i * 80), ln, font('anton', 66 * q), CREAM, stroke=5)
+
 def pig_war_visual(d, kind, t, dur, sc, img=None):
     cx, ground = W / 2, VY1 - 40
     if kind == 'pig_pw_garden':
@@ -3360,6 +3592,8 @@ def visual(d, kind, t, dur, img, sc=None):
                 person(d, cx, y0 + 330, 2.6, ROBE_W)
                 d.polygon([(cx - 40, y0 + 160), (cx - 30, y0 + 70), (cx, y0 + 40), (cx + 30, y0 + 70), (cx + 40, y0 + 160)], fill=GOLD)
             for i in range(7): d.rectangle([x0 + 20 + i * 64, y0, x0 + 34 + i * 64, y0 + 360 * p], fill=STEEL)
+    elif kind.startswith('rg_'):
+        {'rg_dial': rg_dial, 'rg_lip': rg_lip, 'rg_smile': rg_smile, 'rg_bone': rg_bone, 'rg_grave': rg_grave, 'rg_win': rg_win, 'rg_laws': rg_laws}[kind](d, t, dur, sc or {}, img)
     elif kind.startswith('gg_'):
         {'gg_blast': gg_blast, 'gg_flight': gg_flight, 'gg_brain': gg_brain}[kind](d, t, dur, sc or {}, img)
     elif kind.startswith('tl_'):
@@ -3541,6 +3775,9 @@ def cinema(img, sc, lt, tt):
     vig, grains = cine_overlays()
     img.alpha_composite(vig); img.alpha_composite(grains[int(tt * 24) % len(grains)])
     if sc.get('trace') or sc.get('marks'): cine_marks(img, sc, lt, I2S)
+    for i, (gx, gy) in enumerate(sc.get('glows', [])):
+        x, y = I2S(gx, gy); k = ease((lt - 0.3 - i * 0.08) / 0.8) * (0.75 + 0.25 * math.sin(lt * 4 + i))
+        if k > 0: glow_at(img, None, x, y, 120 * (0.6 + 0.4 * k), k)
     if sc.get('stamp'):
         p = back((lt - 0.35) / 0.35)
         if p > 0.02: img.alpha_composite(stamp(sc['stamp'], p), (int((W / 2 - 330) * S), int(1050 * S)))
@@ -3612,9 +3849,9 @@ def compose(base, sc, lt, frac, tt=None):
 
 
 def main(script_path, out_path):
-    global GAP
+    global GAP, SMOOTH
     spec = json.load(open(script_path))
-    GAP = spec.get('gap', 0.35)
+    GAP = spec.get('gap', 0.35); SMOOTH = spec.get('smooth', False); PRON.update(spec.get('pron', {}))
     set_palette(spec.get('palette', {}))
     set_layout(spec.get('layout', 'tall'), spec)
     tmp = tempfile.mkdtemp()

@@ -1,0 +1,8 @@
+# Unkillable Soldier images (public domain, via Wikimedia Commons)
+- orpen.jpg — Sir William Orpen, portrait of Adrian Carton de Wiart (PD-old)
+- sir_cdw.jpg — Carton de Wiart with eye patch (PD-1923)
+- ltcol.jpg — Lt Col Carton de Wiart (PD-UKGov)
+- beaton.jpg — Cecil Beaton photograph, IWM IB3449C (PD-UKGov)
+- wellington.jpg — Vickers Wellingtons, IWM CM1362 (PD-UKGov)
+- ypres_painting.jpg — Richard Jack, The Second Battle of Ypres (PD)
+- barrage.jpg — German barrage fire at night, Ypres (PD)

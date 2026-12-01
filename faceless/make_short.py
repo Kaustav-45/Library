@@ -2217,6 +2217,118 @@ def rg_laws(d, t, dur, sc, img):
         q = back((t - 1.0 - i * 0.3) / 0.3)
         if q > 0.02: text_c(d, (cx, VY1 - 120 + i * 80), ln, font('anton', 66 * q), CREAM, stroke=5)
 
+# ----- the Unkillable Soldier (Adrian Carton de Wiart) -----
+def pill(d, cx, cy, txt, p, size=52, fill=None, col=None):
+    if p <= 0.02: return
+    f = font('anton', size); w = d.textlength(txt, font=f) / 2 + 40
+    d.rounded_rectangle([cx - w * p, cy - size * 0.85, cx + w * p, cy + size * 0.85], int(size * 0.5), fill=fill or RED)
+    if p > 0.8: text_c(d, (cx, cy), txt, f, col or CREAM)
+
+def cw_body(d, t, dur, sc, img):
+    cx, gy = W / 2, VY1 + 40
+    soldier(d, cx, gy, 1.55, f=1, col=mix(SIL, BG1, 0.25), rifle=False, pack=False)
+    Y = lambda v: gy - v * 1.55
+    wounds = [('FACE', cx + 30, Y(345), 1), ('SKULL', cx - 10, Y(372), -1), ('EAR', cx - 32, Y(340), -1), ('STOMACH', cx + 10, Y(200), 1),
+              ('HIP', cx - 30, Y(150), -1), ('LEG', cx + 34, Y(95), 1), ('ANKLE', cx - 30, Y(14), -1)]
+    n = 0
+    for i, (lab, x, y, side) in enumerate(wounds):
+        st = 0.25 + i * 0.42; k = back((t - st) / 0.25)
+        if k <= 0.02: continue
+        n += 1; r = 22 * k + 8 * math.sin(t * 8 + i)
+        d.ellipse([x - r - 14, y - r - 14, x + r + 14, y + r + 14], fill=mix(RED, BG0, 0.55)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED)
+        lx = x + side * 190; d.line([(x + side * 24, y), (lx - side * 10, y)], fill=CREAM, width=4)
+        text_c(d, (lx + side * 70, y), lab, font('anton', 50 * min(k, 1)), CREAM, stroke=5)
+    text_c(d, (cx, VY0 + 40), f'GUNSHOT WOUNDS: {n}', font('anton', 84), GOLD, stroke=6)
+
+HAND = dict(palm=[(-120, -10), (120, -10), (140, 150), (90, 260), (-90, 260), (-140, 150)],
+            fingers=[(-95, -180, 52), (-32, -230, 54), (32, -220, 54), (92, -170, 50)], thumb=[(140, 140), (250, 40), (285, 70), (180, 220)])
+def cw_hand(d, t, dur, sc, img):
+    cx, cy = W / 2, VY0 + 330; s_ = 1.05; skin = (214, 170, 136)
+    P = lambda u, v: (cx + u * s_, cy + v * s_)
+    d.polygon([P(*q) for q in HAND['palm']], fill=skin); d.polygon([P(*q) for q in HAND['thumb']], fill=skin)
+    d.rectangle([P(-140, 250)[0], P(-140, 250)[1], P(140, 400)[0], P(140, 400)[1]], fill=(110, 96, 70))       # cuff
+    pull = ease((t - 1.6) / 0.5)
+    for i, (x, top, w) in enumerate(HAND['fingers']):
+        if i >= 2:                                                               # the two shattered fingers
+            jitter = math.sin(t * 40) * 6 if 0.8 < t < 1.6 else 0
+            off = pull * 420; a_ = 1 - pull
+            if a_ <= 0.02: continue
+            col = mix(mix(skin, RED, 0.55), BG0, pull)
+            d.rounded_rectangle([P(x - w / 2, top)[0] + jitter, P(x, top)[1] - off, P(x + w / 2, 0)[0] + jitter, P(x, 0)[1] - off], int(w * 0.45 * s_), fill=col)
+        else:
+            d.rounded_rectangle([P(x - w / 2, top)[0], P(x, top)[1], P(x + w / 2, 0)[0], P(x, 0)[1]], int(w * 0.45 * s_), fill=skin)
+    if pull > 0:
+        for j in range(3): d.ellipse([P(40 + j * 40, -20)[0] - 12, P(0, -20)[1] - 8, P(40 + j * 40, -20)[0] + 12, P(0, -20)[1] + 14], fill=(150, 30, 30))
+    pill(d, W / 2, VY0 - 10, 'DOCTOR: "NO."', back((t - 0.3) / 0.3), 56, fill=INK, col=CREAM)
+    pill(d, W / 2, VY1 - 20, 'SO HE DID IT HIMSELF', back((t - 1.9) / 0.3), 56)
+
+def victoria_cross(d, cx, cy, r, spin):
+    bronze, dark = (176, 128, 70), (110, 76, 40)
+    sx = max(0.05, abs(math.cos(spin)))
+    X = lambda u: cx + u * sx
+    d.rectangle([X(-60), cy - r - 170, X(60), cy - r - 60], fill=(150, 20, 40)); d.rectangle([X(-60), cy - r - 170, X(60), cy - r - 152], fill=(120, 14, 30))
+    d.polygon([(X(-60), cy - r - 60), (X(60), cy - r - 60), (X(0), cy - r + 10)], fill=bronze)
+    arm = [(-0.32, -1), (0.32, -1), (0.16, -0.18), (1, -0.32), (1, 0.32), (0.16, 0.18), (0.32, 1), (-0.32, 1), (-0.16, 0.18), (-1, 0.32), (-1, -0.32), (-0.16, -0.18)]
+    d.polygon([(X(u * r), cy + v * r) for u, v in arm], fill=bronze, outline=dark, width=6)
+    d.ellipse([X(-r * 0.36), cy - r * 0.36, X(r * 0.36), cy + r * 0.36], fill=mix(bronze, dark, 0.3))
+    if sx > 0.5:
+        crown(d, cx, cy - r * 0.08, 0.32 * sx, 0)
+        d.rounded_rectangle([X(-r * 0.62), cy + r * 0.42, X(r * 0.62), cy + r * 0.66], 12, fill=mix(bronze, dark, 0.15))
+        text_c(d, (cx, cy + r * 0.54), 'FOR VALOUR', font('anton', int(r * 0.16 * sx)), (60, 36, 14))
+
+def cw_vc(d, t, dur, sc, img):
+    spin = (1 - ease(t / 1.2)) * 6.0
+    victoria_cross(d, W / 2, VY0 + 430 - 60 * (1 - ease(t / 0.8)), 210, spin)
+    sparkles(d, t, 30)
+    pill(d, W / 2, VY0 + 20, 'VICTORIA CROSS · 1916', back((t - 1.0) / 0.35), 60)
+
+def cw_swim(d, t, dur, sc, img):
+    wl = VY0 + 360; shore = W - 170
+    d.polygon([(shore, wl + 20), (W - 40, wl - 60), (W - 40, VY1 + 80), (shore - 90, VY1 + 80)], fill=(196, 168, 112))
+    d.polygon([(110, wl + 10), (180, wl - 160), (230, wl - 150), (210, wl + 10)], fill=STEEL); d.polygon([(150, wl - 60), (60, wl - 30), (70, wl - 10), (160, wl - 20)], fill=shade(STEEL, 0.8))
+    puff_cloud(d, 170, wl - 220, t, n=8, spread=120, col=(90, 86, 84))
+    k = ease((t - 0.3) / 2.4); x = 260 + (shore - 300) * k
+    for j in range(0, int((x - 260) / 30)): d.line([(260 + j * 30, wl + 30), (275 + j * 30, wl + 30)], fill=CREAM, width=5)
+    stroke_ = math.sin(t * 9)
+    d.ellipse([x - 40, wl - 50, x + 40, wl + 26], fill=SIL)
+    d.line([(x, wl + 4), (x + 95 * math.cos(stroke_), wl - 80 * abs(math.sin(stroke_)))], fill=SIL, width=24)
+    water(d, wl, t)
+    pill(d, W / 2 - 60, VY0 + 40, 'SWAM ~1 MILE TO SHORE', back((t - 0.5) / 0.35), 54, fill=INK, col=GOLD)
+    if t > 2.6:
+        for i in range(3): soldier(d, shore + 30 + i * 60, wl - 30, 0.42, f=-1, col=(70, 80, 60))
+        q = back((t - 2.7) / 0.3)
+        if q > 0.02: d.text((W / 2, wl - 230), 'CAPTURED', font=font('anton', int(150 * q)), fill=RED, anchor='mm', stroke_width=7, stroke_fill=INK)
+
+def castle(d, cx, base, s):
+    c = mix(SIL, BG1, 0.3)
+    d.rectangle([cx - 220 * s, base - 200 * s, cx + 220 * s, base], fill=c)
+    for tx in (-220, 150):
+        d.rectangle([cx + tx * s, base - 330 * s, cx + (tx + 70) * s, base], fill=c)
+        for j in range(3): d.rectangle([cx + (tx + j * 25) * s, base - 355 * s, cx + (tx + j * 25 + 15) * s, base - 330 * s], fill=c)
+    for j in range(12): d.rectangle([cx + (-220 + j * 38) * s, base - 222 * s, cx + (-220 + j * 38 + 22) * s, base - 200 * s], fill=c)
+    for j in range(4): d.rounded_rectangle([cx + (-120 + j * 70) * s, base - 140 * s, cx + (-95 + j * 70) * s, base - 90 * s], 10, fill=(240, 210, 120))
+
+def cw_tunnel(d, t, dur, sc, img):
+    gy = VY0 + 300; cx = 330
+    d.rectangle([40, gy, W - 40, VY1 + 80], fill=(98, 72, 48))
+    for j in range(8): d.line([(40, gy + 40 + j * 70), (W - 40, gy + 50 + j * 70)], fill=(88, 64, 42), width=3)
+    castle(d, cx, gy, 0.8)
+    d.rectangle([W - 260, gy - 110, W - 230, gy], fill=(150, 140, 120))                                         # the outer wall
+    k = ease((t - 0.2) / 2.2)
+    path = [(cx, gy), (cx, gy + 200), (cx + 200, gy + 260), (W - 300, gy + 240), (W - 170, gy + 160), (W - 150, gy)]
+    seg = list(zip(path, path[1:])); L = [math.dist(a, b) for a, b in seg]; tot = sum(L) * k; acc = 0; pts = [path[0]]
+    for (a, b), l in zip(seg, L):
+        if acc + l <= tot: pts.append(b); acc += l
+        else: u = (tot - acc) / l; pts.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); break
+    if len(pts) > 1: d.line(pts, fill=(30, 22, 16), width=46, joint='curve')
+    hx, hy = pts[-1]
+    if k < 1: d.ellipse([hx - 18, hy - 18, hx + 18, hy + 18], fill=(255, 220, 140))
+    month = max(1, min(7, int(k * 7) + 1))
+    text_c(d, (W / 2 + 120, VY0 - 10), f'MONTH {month} OF 7', font('anton', 76), GOLD, stroke=6)
+    if k >= 1:
+        q = ease((t - 2.5) / 0.8); person(d, W - 150 + q * 60, gy - 30, 1.6, SIL)
+        pill(d, W / 2 + 120, VY0 + 90, 'FREE FOR 8 DAYS', back((t - 2.6) / 0.3), 56)
+
 def pig_war_visual(d, kind, t, dur, sc, img=None):
     cx, ground = W / 2, VY1 - 40
     if kind == 'pig_pw_garden':
@@ -3592,6 +3704,8 @@ def visual(d, kind, t, dur, img, sc=None):
                 person(d, cx, y0 + 330, 2.6, ROBE_W)
                 d.polygon([(cx - 40, y0 + 160), (cx - 30, y0 + 70), (cx, y0 + 40), (cx + 30, y0 + 70), (cx + 40, y0 + 160)], fill=GOLD)
             for i in range(7): d.rectangle([x0 + 20 + i * 64, y0, x0 + 34 + i * 64, y0 + 360 * p], fill=STEEL)
+    elif kind.startswith('cw_'):
+        {'cw_body': cw_body, 'cw_hand': cw_hand, 'cw_vc': cw_vc, 'cw_swim': cw_swim, 'cw_tunnel': cw_tunnel}[kind](d, t, dur, sc or {}, img)
     elif kind.startswith('rg_'):
         {'rg_dial': rg_dial, 'rg_lip': rg_lip, 'rg_smile': rg_smile, 'rg_bone': rg_bone, 'rg_grave': rg_grave, 'rg_win': rg_win, 'rg_laws': rg_laws}[kind](d, t, dur, sc or {}, img)
     elif kind.startswith('gg_'):

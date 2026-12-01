@@ -2234,7 +2234,7 @@ def cw_body(d, t, dur, sc, img):
     for i, (lab, x, y, side) in enumerate(wounds):
         st = 0.25 + i * 0.42; k = back((t - st) / 0.25)
         if k <= 0.02: continue
-        n += 1; r = 22 * k + 8 * math.sin(t * 8 + i)
+        n += 1; r = max(6, 22 * k + 8 * math.sin(t * 8 + i))
         d.ellipse([x - r - 14, y - r - 14, x + r + 14, y + r + 14], fill=mix(RED, BG0, 0.55)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED)
         lx = x + side * 190; d.line([(x + side * 24, y), (lx - side * 10, y)], fill=CREAM, width=4)
         text_c(d, (lx + side * 70, y), lab, font('anton', 50 * min(k, 1)), CREAM, stroke=5)

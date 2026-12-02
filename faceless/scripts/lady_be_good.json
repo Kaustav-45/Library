@@ -1,0 +1,457 @@
+{
+ "title": "Lady Be Good",
+ "style": "fast",
+ "gap": 0.15,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Soluch": "Sooluk"
+ },
+ "scenes": [
+  {
+   "say": "This bomber vanished in 1943. Fifteen years later, it was found in the middle of the Sahara.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/lbg/lbg376.jpg",
+   "f0": [
+    0.72,
+    0.5
+   ],
+   "f1": [
+    0.72,
+    0.47
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "FOUND 1958 \u00b7 SAHARA"
+  },
+  {
+   "say": "Its radio still worked. Its machine guns still fired.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/lbg/crash2.jpg",
+   "f0": [
+    0.45,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "GUNS STILL FIRED"
+  },
+  {
+   "say": "April 4th, 1943. Nine young airmen flew their very first mission.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/lbg/crew.jpg",
+   "f0": [
+    0.25,
+    0.55
+   ],
+   "f1": [
+    0.75,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "banner": "9 MEN \u00b7 FIRST MISSION"
+  },
+  {
+   "say": "They took off from Soluch, in Libya, to bomb Naples.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "med",
+   "sprite_img": "assets/lbg/b24_sprite.png",
+   "f0": [
+    17.3,
+    36.5
+   ],
+   "f1": [
+    17.3,
+    36.2
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "flight": [
+    [
+     20.25,
+     31.87
+    ],
+    [
+     14.27,
+     40.85
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    3.0
+   ],
+   "sprite_w": 230,
+   "label": "APRIL 4, 1943"
+  },
+  {
+   "say": "Coming home in the dark, they flew right over their base... and kept going, four hundred and forty miles into the desert.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "med",
+   "sprite_img": "assets/lbg/b24_sprite.png",
+   "f0": [
+    17.5,
+    35.5
+   ],
+   "f1": [
+    20.5,
+    30.0
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "flight": [
+    [
+     14.27,
+     40.85
+    ],
+    [
+     20.25,
+     31.87
+    ],
+    [
+     23.7,
+     26.4
+    ]
+   ],
+   "flight_t": [
+    0.2,
+    5.0
+   ],
+   "sprite_w": 230,
+   "pins": [
+    [
+     20.25,
+     31.87,
+     "MISSED THE BASE",
+     2.2
+    ]
+   ],
+   "label": "440 MILES OFF COURSE"
+  },
+  {
+   "say": "Out of fuel, the crew jumped into the night. The empty plane flew on alone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/lbg/dies_alone.png",
+   "f0": [
+    0.45,
+    0.52
+   ],
+   "f1": [
+    0.55,
+    0.52
+   ],
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "banner": "THE PLANE FLEW ON ALONE"
+  },
+  {
+   "say": "Believing the coast was close, they walked north, with almost no water.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "med",
+   "sprite_img": "assets/lbg/b24_sprite.png",
+   "f0": [
+    23.45,
+    27.05
+   ],
+   "f1": [
+    23.4,
+    27.1
+   ],
+   "zoom": [
+    5.0,
+    5.4
+   ],
+   "walk": [
+    [
+     23.85,
+     26.95
+    ],
+    [
+     23.45,
+     27.25
+    ],
+    [
+     23.1,
+     27.5
+    ]
+   ],
+   "walk_t": [
+    0.3,
+    3.4
+   ],
+   "walk_label": "{n} MILES",
+   "walk_miles": 78,
+   "pins": [
+    [
+     24.02,
+     26.71,
+     "THE WRECK",
+     0.3
+    ]
+   ],
+   "label": "NO MAP \u00b7 ALMOST NO WATER"
+  },
+  {
+   "say": "Co-pilot Robert Toner kept a diary, day after day, as the heat took them one by one.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/lbg/copilot.jpg",
+   "f0": [
+    0.45,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "CO-PILOT TONER'S DIARY"
+  },
+  {
+   "say": "Five men collapsed after 78 miles. One kept going, even further.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/lbg/crash1.jpg",
+   "f0": [
+    0.3,
+    0.6
+   ],
+   "f1": [
+    0.7,
+    0.6
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "banner": "78 MILES ON FOOT"
+  },
+  {
+   "say": "In 1958, oil explorers spotted the wreck from the air.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/lbg/wreck_discovery.jpg",
+   "f0": [
+    0.2,
+    0.55
+   ],
+   "f1": [
+    0.16,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "banner": "NOV 9, 1958"
+  },
+  {
+   "say": "Eight of the crew were later found. The ninth has never been found.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/lbg/window.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "1 AIRMAN STILL MISSING"
+  },
+  {
+   "say": "Lost on its first mission... and frozen in time. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/lbg/crash3.jpg",
+   "f0": [
+    0.3,
+    0.55
+   ],
+   "f1": [
+    0.4,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "LADY BE GOOD"
+  }
+ ]
+}

@@ -31,6 +31,7 @@ def set_layout(name, spec):
     if LAYOUT['fast']:                              # big pop-in captions at the top, no headline clutter
         LAYOUT.update(cy=500, cap=132, cw=980, cn=3, voy=150)
     LAYOUT['grain'] = spec.get('grain', LAYOUT['grain']); LAYOUT['crf'] = spec.get('crf', LAYOUT['crf'])
+    LAYOUT['safe'] = spec.get('safe', False)       # gentler zoom, labels kept above the Shorts UI
     LAYOUT['maxrate'] = spec.get('maxrate')        # e.g. "5800k" caps the video bitrate (and so the file size)
 HERE = os.path.dirname(os.path.abspath(__file__))
 BG0, BG1 = (27, 22, 17), (48, 37, 26)
@@ -1707,6 +1708,9 @@ REGIONS = {
                            [(4.97, 52.412), (4.92, 52.403), (4.86, 52.398), (4.79, 52.405), (4.72, 52.414), (4.685, 52.42), (4.70, 52.432), (4.78, 52.428), (4.86, 52.421), (4.93, 52.42), (4.98, 52.425)]],
                     cities={'AMSTERDAM': (4.895, 52.372), 'HAARLEM': (4.637, 52.381), 'LEIDEN': (4.497, 52.160), 'ALKMAAR': (4.748, 52.632)},
                     seas=[('North Sea', 4.3, 52.55), ('Zuiderzee', 5.12, 52.5), ('Haarlemmermeer', 4.675, 52.29)]),
+    'med': dict(box=(10.0, 27.5, 23.5, 42.5), coast='assets/lbg/coast.json', lat0=33.0, k=3.2, style='desert',
+                cities={'NAPLES': (14.27, 40.85), 'SOLUCH BASE': (20.25, 31.87)},
+                seas=[('Mediterranean Sea', 17.6, 35.2), ('LIBYA', 15.8, 29.6), ('SAHARA DESERT', 21.0, 27.2), ('ITALY', 16.3, 41.2), ('Sicily', 14.1, 37.55)]),
 }
 _geo = {}
 def geo_px(R, lon, lat):
@@ -1724,12 +1728,18 @@ def geo_base(name):
             return m
         from scipy import ndimage
         q = 4; dist = ndimage.distance_transform_edt(np.asarray(land_mask(q)) == 0)
-        sea = np.array(mix(BG0, (40, 58, 64), 0.7), np.float32); lit = np.array(mix(CREAM, GOLD, 0.3), np.float32)
-        rip = ((dist % 9 < 1.3) & (dist < 40)).astype(np.float32) * np.clip(1 - dist / 40, 0, 1) * 0.35
+        desert = R.get('style') == 'desert'
+        sea = np.array((22, 50, 66) if desert else mix(BG0, (40, 58, 64), 0.7), np.float32); lit = np.array((70, 120, 134) if desert else mix(CREAM, GOLD, 0.3), np.float32)
+        rip = ((dist % 9 < 1.3) & (dist < 40)).astype(np.float32) * np.clip(1 - dist / 40, 0, 1) * (0.25 if desert else 0.35)
+        if desert: rip = rip + np.clip(1 - dist / 6, 0, 1) * 0.5
         small = Image.fromarray(np.clip(sea[None, None] * (1 - rip[..., None]) + lit[None, None] * rip[..., None], 0, 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC)
         land = land_mask(1); rng = np.random.default_rng(5)
         noise = np.asarray(Image.fromarray((rng.random((Hb // 16, Wb // 16)) * 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC), np.float32)[..., None] / 255
-        paper = np.array(mix(CREAM, GOLD, 0.35), np.float32)[None, None] * (0.9 + 0.1 * noise)
+        if R.get('style') == 'desert':                                  # sand with dunes and darker rock
+            n2 = np.asarray(Image.fromarray((rng.random((Hb // 60, Wb // 60)) * 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC), np.float32)[..., None] / 255
+            paper = np.array((206, 168, 110), np.float32)[None, None] * (0.78 + 0.14 * noise + 0.16 * n2)
+        else:
+            paper = np.array(mix(CREAM, GOLD, 0.35), np.float32)[None, None] * (0.9 + 0.1 * noise)
         small.paste(Image.fromarray(np.clip(paper, 0, 255).astype(np.uint8)), (0, 0), land)
         small.paste(Image.new('RGB', (Wb, Hb), mix(INK, (90, 60, 30), 0.4)), (0, 0), land.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(5)))
         _geo[key] = small
@@ -1759,6 +1769,45 @@ def geo_map(img, sc, lt, tt):
         pts = [(-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_)]; c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
         d.polygon([(x + px * c - py * sn, y + px * sn + py * c) for px, py in pts], fill=(242, 232, 206, 255), outline=INK + (255,), width=3)
         for j in range(3): d.line([(x - 34, y - 18 + j * 16), (x + 34 - (j == 2) * 26, y - 18 + j * 16)], fill=mix(INK, CREAM, 0.4) + (255,), width=4)
+    def along(pts, k):
+        seg = list(zip(pts, pts[1:])); L = [math.dist(a, b) for a, b in seg]; tot = sum(L) * k; acc = 0; out = [pts[0]]
+        for (a, b), l in zip(seg, L):
+            if acc + l <= tot: out.append(b); acc += l
+            else:
+                u = (tot - acc) / max(l, 1e-6); out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); break
+        return out
+    sprite_at = None
+    if sc.get('flight'):
+        pts = [T(*q) for q in sc['flight']]; k0, k1 = sc.get('flight_t', (0.3, 3.0)); kf = ease((lt - k0) / (k1 - k0)) if k1 > k0 else 1
+        if sc.get('flight_done'): kf = 1.0
+        tr = along(pts, max(kf, 0.001))
+        for j in range(len(tr) - 1):
+            a_, b_ = tr[j], tr[j + 1]; L_ = math.dist(a_, b_); n_ = max(1, int(L_ / 26))
+            for q in range(0, n_, 2):
+                u0, u1 = q / n_, min(1, (q + 1) / n_)
+                d.line([(a_[0] + (b_[0] - a_[0]) * u0, a_[1] + (b_[1] - a_[1]) * u0), (a_[0] + (b_[0] - a_[0]) * u1, a_[1] + (b_[1] - a_[1]) * u1)], fill=(255, 214, 90, 255), width=8)
+        if len(tr) > 1 and not sc.get('flight_done'):
+            (xa, ya), (xb, yb) = tr[-2], tr[-1]; sprite_at = (xb, yb, math.atan2(yb - ya, xb - xa))
+    if sc.get('walk'):
+        pts = [T(*q) for q in sc['walk']]; k0, k1 = sc.get('walk_t', (0.4, 3.0)); kw = ease((lt - k0) / (k1 - k0))
+        tr = along(pts, max(kw, 0.001)); step = 0
+        for j in range(len(tr) - 1):
+            a_, b_ = tr[j], tr[j + 1]; L_ = math.dist(a_, b_); n_ = int(L_ / 16)
+            for q in range(n_):
+                u = q / max(n_, 1); x_, y_ = a_[0] + (b_[0] - a_[0]) * u, a_[1] + (b_[1] - a_[1]) * u
+                nx, ny = -(b_[1] - a_[1]) / max(L_, 1), (b_[0] - a_[0]) / max(L_, 1); side = 6 if step % 2 else -6; step += 1
+                d.ellipse([x_ + nx * side - 4, y_ + ny * side - 5, x_ + nx * side + 4, y_ + ny * side + 5], fill=(60, 36, 20, 255))
+        if kw > 0:
+            hx, hy = tr[-1]; d.ellipse([hx - 12, hy - 12, hx + 12, hy + 12], fill=(255, 240, 220, 255), outline=(60, 36, 20, 255), width=4)
+            if sc.get('walk_label'):
+                txt = sc['walk_label'].replace('{n}', str(int(round(sc.get('walk_miles', 0) * kw))))
+                text_c(d, (hx, hy - 60), txt, font('anton', 54), CREAM + (255,), stroke=6, sfill=INK)
+    for pin in sc.get('pins', []):
+        lon, lat, lab_ = pin[:3]; tp = pin[3] if len(pin) > 3 else 0.5; p_ = back((lt - tp) / 0.35)
+        if p_ <= 0.02: continue
+        x, y = T(lon, lat); r = 16 * p_
+        d.ellipse([x - r - 10, y - r - 10, x + r + 10, y + r + 10], fill=RED + (110,)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED + (255,), outline=CREAM + (255,), width=4)
+        text_c(d, (x, y + 52), lab_, font('anton', int(48 * min(p_, 1))), CREAM + (255,), stroke=6, sfill=INK)
     hot = sc.get('hot', [])
     for i, (nm, (lon, lat)) in enumerate(R['cities'].items()):
         x, y = T(lon, lat); p = back((lt - 0.2 - i * 0.12) / 0.35)
@@ -1767,11 +1816,23 @@ def geo_map(img, sc, lt, tt):
             r = 34 + 14 * (0.5 + 0.5 * math.sin(lt * 6)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED + (90,))
         r = 15 * p; d.ellipse([x - r, y - r, x + r, y + r], fill=(RED if nm in hot else INK) + (255,), outline=CREAM + (255,), width=4)
         text_c(d, (x, y - 50), nm, font('anton', 50 * p), CREAM + (255,), stroke=6, sfill=INK)
-    p = back((lt - 0.4) / 0.4)
+    p = back((lt - 0.4) / 0.4); ly_ = 1300 if LAYOUT.get('safe') else 1545
     if p > 0.02 and sc.get('label'):
-        d.rounded_rectangle([FW / 2 - 330 * p, 1500, FW / 2 + 330 * p, 1590], 26, fill=RED + (240,))
-        if p > 0.8: text_c(d, (FW / 2, 1545), sc['label'], font('anton', 54), CREAM + (255,))
-    img.alpha_composite(lay); img.alpha_composite(grains[int(tt * 24) % len(grains)])
+        lw = d.textlength(sc['label'], font=font('anton', 56)) / 2 + 44
+        d.rounded_rectangle([FW / 2 - lw * p, ly_ - 48, FW / 2 + lw * p, ly_ + 48], 26, fill=RED + (240,))
+        if p > 0.8: text_c(d, (FW / 2, ly_), sc['label'], font('anton', 56), CREAM + (255,))
+    img.alpha_composite(lay)
+    if sprite_at and sc.get('sprite_img'):
+        x, y, ang = sprite_at; spr = Image.open(os.path.join(HERE, sc['sprite_img'])).convert('RGBA') if sc['sprite_img'] not in _geo else _geo[sc['sprite_img']]
+        _geo[sc['sprite_img']] = spr
+        w_ = int(sc.get('sprite_w', 260) * S); im = spr.resize((w_, int(w_ * spr.height / spr.width)), Image.LANCZOS)
+        if math.cos(ang) > 0: im = im.transpose(Image.FLIP_LEFT_RIGHT); deg = -math.degrees(ang)
+        else: deg = -(math.degrees(ang) - 180)
+        im = im.rotate(deg, resample=Image.BICUBIC, expand=True)
+        sh = im.copy(); sh.putalpha(im.getchannel('A').point(lambda v: v * 0.35)); sh = Image.composite(Image.new('RGBA', im.size, (0, 0, 0, 255)), Image.new('RGBA', im.size, (0, 0, 0, 0)), sh.getchannel('A')).filter(ImageFilter.GaussianBlur(6 * S))
+        img.alpha_composite(sh, (int(x * S - im.width / 2 + 30 * S), int(y * S - im.height / 2 + 40 * S)))
+        img.alpha_composite(im, (int(x * S - im.width / 2), int(y * S - im.height / 2)))
+    img.alpha_composite(grains[int(tt * 24) % len(grains)])
 
 # ----- Tulip mania: the Semper Augustus sprite, a price chart, coins and a balance -----
 def tulip_plain(spr):
@@ -3872,7 +3933,7 @@ def cinema(img, sc, lt, tt):
     src = graded(sc['image'], sc.get('colour', 0.0)); sw, sh = src.size
     RW, RH = FW * S, FH * S; ar = RW / RH
     k = ease(lt / max(sc['dur'], 1.0))
-    z0, z1 = sc.get('zoom', (1.0, 1.15)); z = (z0 + (z1 - z0) * k) * (1 + 0.06 * (1 - ease(lt / 0.25)))
+    z0, z1 = sc.get('zoom', (1.0, 1.15)); z = (z0 + (z1 - z0) * k) * (1 + (0.02 if LAYOUT.get('safe') else 0.06) * (1 - ease(lt / 0.25)))
     (fx0, fy0), (fx1, fy1) = sc.get('f0', (0.5, 0.5)), sc.get('f1', sc.get('f0', (0.5, 0.5)))
     fx, fy = fx0 + (fx1 - fx0) * k, fy0 + (fy1 - fy0) * k
     cw = min(sw, sh * ar) / z; ch = cw / ar
@@ -3899,8 +3960,10 @@ def cinema(img, sc, lt, tt):
         p = back((lt - 0.5) / 0.4)
         if p > 0.02:
             d = SD(ImageDraw.Draw(img)); cxm = W / 2
-            d.rounded_rectangle([cxm - 400 * p, 1420, cxm + 400 * p, 1530], 34, fill=RED)
-            if p > 0.8: text_c(d, (cxm, 1475), sc['banner'], font('anton', 70), CREAM)
+            by = 1300 if LAYOUT.get('safe') else 1475
+            bw = min(480, d.textlength(sc['banner'], font=font('anton', 66)) / 2 + 50)
+            d.rounded_rectangle([cxm - bw * p, by - 55, cxm + bw * p, by + 55], 34, fill=RED)
+            if p > 0.8: text_c(d, (cxm, by), sc['banner'], font('anton', 66), CREAM)
 
 _glow_sprites = {}
 def glow_sprite(col, r):
@@ -3934,7 +3997,8 @@ def compose(base, sc, lt, frac, tt=None):
     elif L.get('fast'):
         layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
         visual(SD(ImageDraw.Draw(layer), L['vox'], L['voy']), sc['visual'], lt, sc['dur'], layer, sc)
-        z = 1.12 + 0.08 * ease(lt / max(sc['dur'], 1.0)) + 0.07 * (1 - ease(lt / 0.25))     # bigger, slow push-in, punch on each cut
+        z = (1.0 + 0.04 * ease(lt / max(sc['dur'], 1.0)) + 0.02 * (1 - ease(lt / 0.25))) if L.get('safe') else \
+            1.12 + 0.08 * ease(lt / max(sc['dur'], 1.0)) + 0.07 * (1 - ease(lt / 0.25))     # bigger, slow push-in, punch on each cut
         y0, y1 = int((VY0 - 120 + L['voy']) * S), int((VY1 + 90 + L['voy']) * S); w, h = FW * S, y1 - y0
         band = layer.crop((0, y0, w, y1)); cw_, ch_ = w / z, h / z
         band = band.crop((int((w - cw_) / 2), int((h - ch_) / 2), int((w + cw_) / 2), int((h + ch_) / 2))).resize((w, h), Image.BICUBIC)

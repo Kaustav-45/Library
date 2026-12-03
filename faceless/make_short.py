@@ -1708,6 +1708,9 @@ REGIONS = {
                            [(4.97, 52.412), (4.92, 52.403), (4.86, 52.398), (4.79, 52.405), (4.72, 52.414), (4.685, 52.42), (4.70, 52.432), (4.78, 52.428), (4.86, 52.421), (4.93, 52.42), (4.98, 52.425)]],
                     cities={'AMSTERDAM': (4.895, 52.372), 'HAARLEM': (4.637, 52.381), 'LEIDEN': (4.497, 52.160), 'ALKMAAR': (4.748, 52.632)},
                     seas=[('North Sea', 4.3, 52.55), ('Zuiderzee', 5.12, 52.5), ('Haarlemmermeer', 4.675, 52.29)]),
+    'atlantic': dict(box=(-85.0, 10.0, 5.0, 75.0), coast='assets/mc/coast.json', lat0=39.0, k=0.8, style='desert',
+                     cities={'NEW YORK': (-74.0, 40.7), 'GIBRALTAR': (-5.35, 36.14)},
+                     seas=[('ATLANTIC OCEAN', -42.0, 44.0), ('Azores', -27.0, 39.6), ('EUROPE', -3.0, 45.0), ('AFRICA', -6.0, 28.0), ('NORTH AMERICA', -80.0, 46.0)]),
     'med': dict(box=(10.0, 27.5, 23.5, 42.5), coast='assets/lbg/coast.json', lat0=33.0, k=3.2, style='desert',
                 cities={'NAPLES': (14.27, 40.85), 'SOLUCH BASE': (20.25, 31.87)},
                 seas=[('Mediterranean Sea', 17.6, 35.2), ('LIBYA', 15.8, 29.6), ('SAHARA DESERT', 21.0, 27.2), ('ITALY', 16.3, 41.2), ('Sicily', 14.1, 37.55)]),
@@ -1826,8 +1829,12 @@ def geo_map(img, sc, lt, tt):
         x, y, ang = sprite_at; spr = Image.open(os.path.join(HERE, sc['sprite_img'])).convert('RGBA') if sc['sprite_img'] not in _geo else _geo[sc['sprite_img']]
         _geo[sc['sprite_img']] = spr
         w_ = int(sc.get('sprite_w', 260) * S); im = spr.resize((w_, int(w_ * spr.height / spr.width)), Image.LANCZOS)
-        if math.cos(ang) > 0: im = im.transpose(Image.FLIP_LEFT_RIGHT); deg = -math.degrees(ang)
+        if sc.get('sprite_upright'):                                    # ships stay level, only face the way they go
+            if (sc.get('sprite_faces') == 'right') != (math.cos(ang) > 0): im = im.transpose(Image.FLIP_LEFT_RIGHT)
+            deg = math.sin(lt * 2.2) * 2.5
+        elif math.cos(ang) > 0: im = im.transpose(Image.FLIP_LEFT_RIGHT); deg = -math.degrees(ang)
         else: deg = -(math.degrees(ang) - 180)
+        if sc.get('sprite_alpha', 1.0) < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * sc['sprite_alpha'])))
         im = im.rotate(deg, resample=Image.BICUBIC, expand=True)
         sh = im.copy(); sh.putalpha(im.getchannel('A').point(lambda v: v * 0.35)); sh = Image.composite(Image.new('RGBA', im.size, (0, 0, 0, 255)), Image.new('RGBA', im.size, (0, 0, 0, 0)), sh.getchannel('A')).filter(ImageFilter.GaussianBlur(6 * S))
         img.alpha_composite(sh, (int(x * S - im.width / 2 + 30 * S), int(y * S - im.height / 2 + 40 * S)))

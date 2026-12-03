@@ -1,0 +1,473 @@
+{
+ "title": "The Mary Celeste",
+ "style": "fast",
+ "gap": 0.15,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Azores": "Eh-zorz"
+ },
+ "scenes": [
+  {
+   "say": "In 1872, this ship was found sailing across the Atlantic... with no one on board.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/mc/engraving.jpg",
+   "f0": [
+    0.45,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "THE MARY CELESTE"
+  },
+  {
+   "say": "Her cargo was untouched. There was six months of food and water. But all ten people were gone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/mc/amazon.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.48
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "10 PEOPLE \u00b7 VANISHED"
+  },
+  {
+   "say": "Captain Benjamin Briggs left New York on November 7th, 1872.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/mc/briggs.jpg",
+   "f0": [
+    0.45,
+    0.3
+   ],
+   "f1": [
+    0.45,
+    0.25
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "CAPT. BENJAMIN BRIGGS"
+  },
+  {
+   "say": "With him were his wife Sarah...",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/mc/sarah.jpg",
+   "f0": [
+    0.5,
+    0.25
+   ],
+   "f1": [
+    0.5,
+    0.22
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "SARAH BRIGGS"
+  },
+  {
+   "say": "and their two-year-old daughter, Sophia.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/mc/sophia.jpg",
+   "f0": [
+    0.45,
+    0.4
+   ],
+   "f1": [
+    0.45,
+    0.36
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "SOPHIA BRIGGS \u00b7 AGE 2"
+  },
+  {
+   "say": "They sailed for Italy, carrying over seventeen hundred barrels of alcohol.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "sprite_img": "assets/mc/ship_sprite.png",
+   "sprite_upright": true,
+   "sprite_faces": "right",
+   "sprite_w": 150,
+   "f0": [
+    -58.0,
+    40.0
+   ],
+   "f1": [
+    -52.0,
+    39.5
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "flight": [
+    [
+     -73.8,
+     40.35
+    ],
+    [
+     -60.0,
+     39.6
+    ],
+    [
+     -45.0,
+     38.5
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    4.0
+   ],
+   "label": "NOV 7, 1872 \u00b7 NEW YORK"
+  },
+  {
+   "say": "On November 25th, the last entry in the log placed her near the Azores.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "sprite_img": "assets/mc/ship_sprite.png",
+   "sprite_upright": true,
+   "sprite_faces": "right",
+   "sprite_w": 150,
+   "f0": [
+    -36.0,
+    38.5
+   ],
+   "f1": [
+    -24.0,
+    38.0
+   ],
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "flight": [
+    [
+     -45.0,
+     38.5
+    ],
+    [
+     -32.0,
+     37.6
+    ],
+    [
+     -25.0,
+     37.05
+    ]
+   ],
+   "flight_t": [
+    0.2,
+    3.2
+   ],
+   "pins": [
+    [
+     -25.05,
+     36.97,
+     "LAST LOG ENTRY",
+     3.0
+    ]
+   ],
+   "label": "NOV 25 \u00b7 LAST LOG"
+  },
+  {
+   "say": "Nine days later, another ship, the Dei Gratia, found her drifting, hundreds of miles further on.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "sprite_img": "assets/mc/ship_sprite.png",
+   "sprite_upright": true,
+   "sprite_faces": "right",
+   "sprite_w": 170,
+   "f0": [
+    -21.0,
+    37.8
+   ],
+   "f1": [
+    -17.0,
+    38.2
+   ],
+   "zoom": [
+    2.0,
+    2.2
+   ],
+   "flight": [
+    [
+     -25.0,
+     37.05
+    ],
+    [
+     -21.0,
+     37.8
+    ],
+    [
+     -17.25,
+     38.33
+    ]
+   ],
+   "flight_t": [
+    0.2,
+    3.6
+   ],
+   "sprite_alpha": 0.75,
+   "pins": [
+    [
+     -25.05,
+     36.97,
+     "LAST LOG",
+     0.1
+    ],
+    [
+     -17.25,
+     38.33,
+     "FOUND \u00b7 DEC 4",
+     3.6
+    ]
+   ],
+   "label": "NO ONE ON BOARD"
+  },
+  {
+   "say": "Her sails were still set. But the only lifeboat was gone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/mc/drew.jpg",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.55,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "LIFEBOAT MISSING"
+  },
+  {
+   "say": "Newspapers blamed pirates, and even murder. Nothing was ever proven.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/mc/nyt.png",
+   "f0": [
+    0.5,
+    0.08
+   ],
+   "f1": [
+    0.5,
+    0.2
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "banner": "NEWSPAPERS \u00b7 1873"
+  },
+  {
+   "say": "Did they fear the alcohol would explode, and abandon ship? No one knows. They were never seen again.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/mc/engraving.jpg",
+   "f0": [
+    0.3,
+    0.6
+   ],
+   "f1": [
+    0.4,
+    0.55
+   ],
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "banner": "NEVER SEEN AGAIN"
+  },
+  {
+   "say": "The ship survived. Her people never came home. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/mc/amazon.jpg",
+   "f0": [
+    0.55,
+    0.45
+   ],
+   "f1": [
+    0.45,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "banner": "THE MARY CELESTE \u00b7 1872"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Roanoke images (public domain, via Wikimedia Commons)
+- arrival.jpg — Theodor de Bry after John White, Arrival of the Englishmen in Virginia (1590)
+- map1584.jpg — John White's map of the coast (1585)
+- secoton.jpg, white_paints.jpg — John White watercolours (1585)
+- baptism.jpg — Baptism of Virginia Dare (1880, NYPL)
+- croatoan_engr.jpg — Sheppard & Linton, "CROATOAN, The Lost Colony"
+- croatan_tree1876.jpg — The Lost Colony, explorers read "Croatan" on a tree (1876)
+- ruins.jpg — Ruins of the English settlement at Roanoke
+- armada.jpg — The Spanish Armada (English school, c. 1588)
+- arkroyal.jpg — Ark Royal woodcut (1587)
+- galleon_psf.png / ship_sprite.png — galleon line drawing (Pearson Scott Foresman, PD), tinted cut-out
+- coast_ob.json — GSHHG full-resolution shoreline (LGPL)

@@ -1,0 +1,532 @@
+{
+ "title": "The Lost Colony of Roanoke",
+ "style": "fast",
+ "gap": 0.15,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Roanoke": "Rowanoke"
+ },
+ "scenes": [
+  {
+   "say": "In 1590, a governor came home to his colony... and every single person had vanished.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/roanoke/croatoan_engr.jpg",
+   "f0": [
+    0.35,
+    0.45
+   ],
+   "f1": [
+    0.42,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "THE LOST COLONY \u00b7 1590"
+  },
+  {
+   "say": "The only clue was one word, carved into the wood. Croatoan.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/roanoke/croatan_tree1876.jpg",
+   "f0": [
+    0.3,
+    0.33
+   ],
+   "f1": [
+    0.33,
+    0.3
+   ],
+   "zoom": [
+    1.2,
+    1.45
+   ],
+   "banner": "\"CROATOAN\""
+  },
+  {
+   "say": "In 1587, more than a hundred English settlers had landed on Roanoke Island.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/roanoke/arrival.jpg",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.6,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "ROANOKE ISLAND \u00b7 1587"
+  },
+  {
+   "say": "It lies just off the coast of what is now North Carolina.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "outerbanks",
+   "f0": [
+    -75.75,
+    35.75
+   ],
+   "f1": [
+    -75.7,
+    35.82
+   ],
+   "zoom": [
+    1.0,
+    1.35
+   ],
+   "pins": [
+    [
+     -75.67,
+     35.88,
+     "THE COLONY",
+     0.6
+    ]
+   ],
+   "cities": {},
+   "label": "NORTH CAROLINA"
+  },
+  {
+   "say": "That August, Virginia Dare was born, the first English child born in the Americas.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/roanoke/baptism.jpg",
+   "f0": [
+    0.35,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.48
+   ],
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "banner": "VIRGINIA DARE \u00b7 1587"
+  },
+  {
+   "say": "Her grandfather, governor John White, sailed back to England for supplies.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "cities": {
+    "ROANOKE": [
+     -75.67,
+     35.88
+    ],
+    "ENGLAND": [
+     -4.14,
+     50.37
+    ]
+   },
+   "seas": [
+    [
+     "ATLANTIC OCEAN",
+     -42.0,
+     44.0
+    ],
+    [
+     "NORTH AMERICA",
+     -84.0,
+     40.0
+    ],
+    [
+     "EUROPE",
+     2.0,
+     46.0
+    ],
+    [
+     "Caribbean",
+     -70.0,
+     15.5
+    ]
+   ],
+   "sprite_w": 180,
+   "sprite_img": "assets/roanoke/ship_sprite.png",
+   "sprite_upright": true,
+   "sprite_faces": "right",
+   "f0": [
+    -60.0,
+    40.0
+   ],
+   "f1": [
+    -14.0,
+    47.5
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "flight": [
+    [
+     -75.45,
+     35.9
+    ],
+    [
+     -50.0,
+     44.5
+    ],
+    [
+     -25.0,
+     49.0
+    ],
+    [
+     -4.6,
+     50.0
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    4.0
+   ],
+   "label": "1587 \u00b7 SAILS FOR SUPPLIES"
+  },
+  {
+   "say": "But England went to war with Spain, and he was stuck there for three years.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/roanoke/armada.jpg",
+   "f0": [
+    0.4,
+    0.45
+   ],
+   "f1": [
+    0.55,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.2,
+   "banner": "WAR WITH SPAIN \u00b7 1588"
+  },
+  {
+   "say": "In 1590, he finally made it back, on Virginia's third birthday.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "cities": {
+    "ROANOKE": [
+     -75.67,
+     35.88
+    ],
+    "ENGLAND": [
+     -4.14,
+     50.37
+    ]
+   },
+   "seas": [
+    [
+     "ATLANTIC OCEAN",
+     -42.0,
+     44.0
+    ],
+    [
+     "NORTH AMERICA",
+     -84.0,
+     40.0
+    ],
+    [
+     "EUROPE",
+     2.0,
+     46.0
+    ],
+    [
+     "Caribbean",
+     -70.0,
+     15.5
+    ]
+   ],
+   "sprite_w": 180,
+   "sprite_img": "assets/roanoke/ship_sprite.png",
+   "sprite_upright": true,
+   "sprite_faces": "right",
+   "f0": [
+    -30.0,
+    38.0
+   ],
+   "f1": [
+    -62.0,
+    30.0
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "flight": [
+    [
+     -4.6,
+     50.0
+    ],
+    [
+     -20.0,
+     32.0
+    ],
+    [
+     -55.0,
+     18.0
+    ],
+    [
+     -68.0,
+     24.0
+    ],
+    [
+     -75.45,
+     35.9
+    ]
+   ],
+   "flight_t": [
+    0.2,
+    3.8
+   ],
+   "label": "AUGUST 18, 1590"
+  },
+  {
+   "say": "The houses had been taken down. Everyone was gone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/roanoke/ruins.jpg",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "NO ONE LEFT"
+  },
+  {
+   "say": "They had agreed to carve a cross if they were in danger. There was no cross.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/roanoke/croatoan_engr.jpg",
+   "f0": [
+    0.15,
+    0.4
+   ],
+   "f1": [
+    0.2,
+    0.38
+   ],
+   "zoom": [
+    1.4,
+    1.6
+   ],
+   "banner": "NO CROSS \u00b7 NO DISTRESS SIGN"
+  },
+  {
+   "say": "Croatoan was an island about forty-five miles south. But a storm stopped White from ever searching it.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "outerbanks",
+   "f0": [
+    -75.62,
+    35.6
+   ],
+   "f1": [
+    -75.6,
+    35.55
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "flight": [
+    [
+     -75.67,
+     35.86
+    ],
+    [
+     -75.5,
+     35.6
+    ],
+    [
+     -75.56,
+     35.27
+    ]
+   ],
+   "flight_t": [
+    0.4,
+    3.0
+   ],
+   "label": "~45 MILES"
+  },
+  {
+   "say": "He never saw his family again. Over a hundred people, vanished. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/roanoke/secoton.jpg",
+   "f0": [
+    0.45,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "THE LOST COLONY"
+  }
+ ]
+}

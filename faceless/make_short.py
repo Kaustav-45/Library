@@ -1711,6 +1711,9 @@ REGIONS = {
     'atlantic': dict(box=(-85.0, 10.0, 5.0, 75.0), coast='assets/mc/coast.json', lat0=39.0, k=0.8, style='desert',
                      cities={'NEW YORK': (-74.0, 40.7), 'GIBRALTAR': (-5.35, 36.14)},
                      seas=[('ATLANTIC OCEAN', -42.0, 44.0), ('Azores', -27.0, 39.6), ('EUROPE', -3.0, 45.0), ('AFRICA', -6.0, 28.0), ('NORTH AMERICA', -80.0, 46.0)]),
+    'outerbanks': dict(box=(-76.7, -75.1, 34.9, 36.45), coast='assets/roanoke/coast_ob.json', lat0=35.6, k=22.0, style='desert',
+                       cities={'ROANOKE ISLAND': (-75.67, 35.88), 'CROATOAN': (-75.56, 35.25)},
+                       seas=[('Atlantic Ocean', -75.28, 35.65), ('Pamlico Sound', -75.95, 35.3), ('Albemarle Sound', -76.3, 36.03)]),
     'med': dict(box=(10.0, 27.5, 23.5, 42.5), coast='assets/lbg/coast.json', lat0=33.0, k=3.2, style='desert',
                 cities={'NAPLES': (14.27, 40.85), 'SOLUCH BASE': (20.25, 31.87)},
                 seas=[('Mediterranean Sea', 17.6, 35.2), ('LIBYA', 15.8, 29.6), ('SAHARA DESERT', 21.0, 27.2), ('ITALY', 16.3, 41.2), ('Sicily', 14.1, 37.55)]),
@@ -1760,13 +1763,14 @@ def geo_map(img, sc, lt, tt):
     sx = FW / cw; T = lambda lon, lat: ((geo_px(R, lon, lat)[0] - x0) * sx, (geo_px(R, lon, lat)[1] - y0) * sx)
     vig, grains = cine_overlays(); img.alpha_composite(vig)
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = SD(ImageDraw.Draw(lay))
-    for nm, lon, lat in R.get('seas', []):
+    CITY = sc.get('cities', R['cities'])
+    for nm, lon, lat in sc.get('seas', R.get('seas', [])):
         text_c(d, T(lon, lat), nm, font('serif', 40), CREAM + (215,), stroke=3)
     routes = sc.get('routes', [])
     for i, (a, b) in enumerate(routes * 3):                                   # contracts flying between towns
         st = 0.6 + i * 0.32; u = (lt - st) / 1.1
         if not 0 < u < 1: continue
-        (xa, ya), (xb, yb) = T(*R['cities'][a]), T(*R['cities'][b]); u2 = ease(u)
+        (xa, ya), (xb, yb) = T(*CITY[a]), T(*CITY[b]); u2 = ease(u)
         x = xa + (xb - xa) * u2; y = ya + (yb - ya) * u2 - math.sin(u2 * math.pi) * 120
         rot = math.sin(lt * 5 + i) * 10; w_, h_ = 54, 40
         pts = [(-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_)]; c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
@@ -1812,7 +1816,7 @@ def geo_map(img, sc, lt, tt):
         d.ellipse([x - r - 10, y - r - 10, x + r + 10, y + r + 10], fill=RED + (110,)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED + (255,), outline=CREAM + (255,), width=4)
         text_c(d, (x, y + 52), lab_, font('anton', int(48 * min(p_, 1))), CREAM + (255,), stroke=6, sfill=INK)
     hot = sc.get('hot', [])
-    for i, (nm, (lon, lat)) in enumerate(R['cities'].items()):
+    for i, (nm, (lon, lat)) in enumerate(CITY.items()):
         x, y = T(lon, lat); p = back((lt - 0.2 - i * 0.12) / 0.35)
         if p <= 0.02: continue
         if nm in hot:

@@ -1,0 +1,531 @@
+{
+ "title": "Flight 19",
+ "style": "fast",
+ "gap": 0.15,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {},
+ "scenes": [
+  {
+   "say": "On December 5th, 1945, five US Navy bombers took off from Florida... and vanished.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/f19/tbm3_flight.jpg",
+   "f0": [
+    0.6,
+    0.55
+   ],
+   "f1": [
+    0.58,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "banner": "FLIGHT 19 \u00b7 DEC 5, 1945"
+  },
+  {
+   "say": "Then the plane sent to rescue them vanished too.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/f19/pbm_banana.jpg",
+   "f0": [
+    0.45,
+    0.4
+   ],
+   "f1": [
+    0.55,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "THE RESCUE PLANE TOO"
+  },
+  {
+   "say": "It all happened inside what's now called the Bermuda Triangle.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "f0": [
+    -72.0,
+    26.5
+   ],
+   "f1": [
+    -72.0,
+    26.0
+   ],
+   "zoom": [
+    1.5,
+    1.7
+   ],
+   "poly": [
+    [
+     -80.19,
+     25.77
+    ],
+    [
+     -64.78,
+     32.3
+    ],
+    [
+     -66.1,
+     18.47
+    ]
+   ],
+   "poly_t": 0.5,
+   "cities": {
+    "MIAMI": [
+     -80.19,
+     25.77
+    ],
+    "BERMUDA": [
+     -64.78,
+     32.3
+    ],
+    "PUERTO RICO": [
+     -66.1,
+     18.47
+    ]
+   },
+   "seas": [
+    [
+     "ATLANTIC OCEAN",
+     -60.0,
+     37.0
+    ],
+    [
+     "Caribbean Sea",
+     -73.0,
+     15.5
+    ]
+   ],
+   "label": "THE BERMUDA TRIANGLE"
+  },
+  {
+   "say": "Flight 19 was a simple training flight. Fourteen men, five Avenger bombers.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/f19/navproblem.jpg",
+   "f0": [
+    0.45,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.38
+   ],
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "banner": "THE REAL FLIGHT PLAN"
+  },
+  {
+   "say": "The plan: fly out over the Bahamas, drop practice bombs, and fly home.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "florida",
+   "f0": [
+    -79.0,
+    26.2
+   ],
+   "f1": [
+    -79.0,
+    26.15
+   ],
+   "zoom": [
+    1.05,
+    1.1
+   ],
+   "flight": [
+    [
+     -80.15,
+     26.07
+    ],
+    [
+     -79.05,
+     25.6
+    ],
+    [
+     -77.85,
+     25.55
+    ],
+    [
+     -77.85,
+     26.75
+    ],
+    [
+     -80.15,
+     26.07
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    4.2
+   ],
+   "sprite_img": "assets/f19/avenger_sprite.png",
+   "sprite_w": 150,
+   "label": "2:10 PM \u00b7 TAKEOFF"
+  },
+  {
+   "say": "Their leader was an experienced pilot, Lieutenant Charles Taylor.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/f19/taylor.jpg",
+   "f0": [
+    0.5,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.26
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "LT. CHARLES TAYLOR"
+  },
+  {
+   "say": "But over the islands, he radioed something chilling. Both my compasses are out.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/f19/tbf1_flight.jpg",
+   "f0": [
+    0.35,
+    0.42
+   ],
+   "f1": [
+    0.45,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "banner": "\"BOTH MY COMPASSES ARE OUT\""
+  },
+  {
+   "say": "He believed they were over the Florida Keys. They were actually over the Bahamas.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "florida",
+   "f0": [
+    -79.3,
+    25.7
+   ],
+   "f1": [
+    -79.3,
+    25.75
+   ],
+   "zoom": [
+    1.0,
+    1.02
+   ],
+   "pins": [
+    [
+     -80.6,
+     25.05,
+     "HE THOUGHT: KEYS",
+     0.4
+    ],
+    [
+     -77.95,
+     26.35,
+     "ACTUALLY: BAHAMAS",
+     2.0
+    ]
+   ],
+   "label": "LOST"
+  },
+  {
+   "say": "So he led them the wrong way... out over the open Atlantic, as night fell.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "florida",
+   "f0": [
+    -78.6,
+    27.2
+   ],
+   "f1": [
+    -78.7,
+    28.0
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "flight": [
+    [
+     -77.85,
+     26.75
+    ],
+    [
+     -78.6,
+     26.45
+    ],
+    [
+     -78.2,
+     27.5
+    ],
+    [
+     -78.9,
+     28.9
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    3.8
+   ],
+   "sprite_img": "assets/f19/avenger_sprite.png",
+   "sprite_w": 150,
+   "pins": [
+    [
+     -78.9,
+     28.9,
+     "LAST CONTACT",
+     3.8
+    ]
+   ],
+   "label": "FUEL RUNNING OUT"
+  },
+  {
+   "say": "A rescue flying boat with 13 men took off. About twenty minutes later, a passing ship saw flames on the sea.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "florida",
+   "f0": [
+    -80.2,
+    28.3
+   ],
+   "f1": [
+    -80.2,
+    28.2
+   ],
+   "zoom": [
+    1.7,
+    1.8
+   ],
+   "flight": [
+    [
+     -80.62,
+     28.25
+    ],
+    [
+     -80.35,
+     28.2
+    ],
+    [
+     -80.0,
+     28.05
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    3.0
+   ],
+   "sprite_img": "assets/f19/mariner_sprite.png",
+   "sprite_w": 170,
+   "pins": [
+    [
+     -80.0,
+     28.05,
+     "FLAMES SEEN",
+     3.0
+    ]
+   ],
+   "cities": {
+    "BANANA RIVER BASE": [
+     -80.62,
+     28.25
+    ]
+   },
+   "label": "7:27 PM \u00b7 RESCUE LAUNCHED"
+  },
+  {
+   "say": "No wreckage. No bodies. Twenty-seven men, never found.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/f19/pbm5.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "27 MEN \u00b7 NEVER FOUND"
+  },
+  {
+   "say": "The Navy's final verdict? Causes or reasons unknown. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/f19/tbm_florida.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.48
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "\"CAUSES OR REASONS UNKNOWN\""
+  }
+ ]
+}

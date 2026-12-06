@@ -1714,6 +1714,9 @@ REGIONS = {
     'outerbanks': dict(box=(-76.7, -75.1, 34.9, 36.45), coast='assets/roanoke/coast_ob.json', lat0=35.6, k=22.0, style='desert',
                        cities={'ROANOKE ISLAND': (-75.67, 35.88), 'CROATOAN': (-75.56, 35.25)},
                        seas=[('Atlantic Ocean', -75.28, 35.65), ('Pamlico Sound', -75.95, 35.3), ('Albemarle Sound', -76.3, 36.03)]),
+    'florida': dict(box=(-82.6, -75.8, 23.8, 30.6), coast='assets/f19/coast_fl.json', lat0=27.2, k=4.2, style='desert',
+                    cities={'FT. LAUDERDALE': (-80.15, 26.07)},
+                    seas=[('Atlantic Ocean', -77.3, 28.8), ('FLORIDA', -81.6, 28.3), ('Bahamas', -77.0, 25.0), ('Florida Keys', -81.1, 24.45)]),
     'med': dict(box=(10.0, 27.5, 23.5, 42.5), coast='assets/lbg/coast.json', lat0=33.0, k=3.2, style='desert',
                 cities={'NAPLES': (14.27, 40.85), 'SOLUCH BASE': (20.25, 31.87)},
                 seas=[('Mediterranean Sea', 17.6, 35.2), ('LIBYA', 15.8, 29.6), ('SAHARA DESERT', 21.0, 27.2), ('ITALY', 16.3, 41.2), ('Sicily', 14.1, 37.55)]),
@@ -1776,6 +1779,12 @@ def geo_map(img, sc, lt, tt):
         pts = [(-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_)]; c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
         d.polygon([(x + px * c - py * sn, y + px * sn + py * c) for px, py in pts], fill=(242, 232, 206, 255), outline=INK + (255,), width=3)
         for j in range(3): d.line([(x - 34, y - 18 + j * 16), (x + 34 - (j == 2) * 26, y - 18 + j * 16)], fill=mix(INK, CREAM, 0.4) + (255,), width=4)
+    if sc.get('poly'):                                                   # an outlined area, e.g. the Bermuda Triangle
+        pp = [T(*q) for q in sc['poly']]; kp = ease((lt - sc.get('poly_t', 0.4)) / 0.8)
+        if kp > 0:
+            d.polygon(pp, fill=RED + (int(70 * kp),))
+            for a_, b_ in zip(pp, pp[1:] + pp[:1]):
+                d.line([a_, (a_[0] + (b_[0] - a_[0]) * kp, a_[1] + (b_[1] - a_[1]) * kp)], fill=RED + (255,), width=8)
     def along(pts, k):
         seg = list(zip(pts, pts[1:])); L = [math.dist(a, b) for a, b in seg]; tot = sum(L) * k; acc = 0; out = [pts[0]]
         for (a, b), l in zip(seg, L):

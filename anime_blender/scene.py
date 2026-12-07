@@ -119,24 +119,73 @@ BLUSH, _ = flat("blush", (1.0, 0.55, 0.55))
 CH = bpy.data.objects.new("char", None); sc.collection.objects.link(CH)
 def P(o): o.parent = CH; return o
 
+def skin_obj(name, verts, edges, radii, mat, coll=None, levels=2, parent=None):
+    me = bpy.data.meshes.new(name); me.from_pydata(verts, edges, []); me.update()
+    o = bpy.data.objects.new(name, me); (coll or LINES).objects.link(o)
+    m = o.modifiers.new('skin', 'SKIN'); m.use_smooth_shade = True
+    sv = me.skin_vertices[0].data
+    for i, r in enumerate(radii):
+        sv[i].radius = r if isinstance(r, tuple) else (r, r)
+        sv[i].use_root = (i == 0)
+    sd = o.modifiers.new('sub', 'SUBSURF'); sd.levels = levels; sd.render_levels = levels
+    o.data.materials.append(mat)
+    o.parent = parent or CH
+    return o
+
+def chain(pts, rad, mat, **kw):
+    return skin_obj("chain", pts, [(i, i + 1) for i in range(len(pts) - 1)], rad, mat, **kw)
+
+# --- legs: pelvis → hip → thigh → knee → calf → ankle (slight power stance) ---
+for sx in (-1, 1):  # each leg its own chain (no branch node → no hull artifacts)
+    chain([(sx * 0.1, 0, 0.97), (sx * 0.13, -0.005, 0.8), (sx * 0.16, -0.03, 0.62), (sx * 0.18, -0.05, 0.5),
+           (sx * 0.19, -0.02, 0.38), (sx * 0.2, 0.0, 0.22), (sx * 0.2, 0.01, 0.1)],
+          [(0.125, 0.12), (0.12, 0.115), (0.1, 0.1), (0.083, 0.085), (0.088, 0.09), (0.072, 0.074), (0.08, 0.08)], PANTS)
+chain([(0, 0, 1.02), (0, 0, 0.9)], [(0.19, 0.13), (0.19, 0.125)], PANTS)  # hips
+# --- sneakers: chain heel→toe + white sole ---
+SHOE = toon("shoe", (0.85, 0.2, 0.2)); SOLE = toon("sole", (0.97, 0.97, 0.97))
 for sx in (-1, 1):
-    P(prim('cyl', (sx * 0.13, 0, 0.45), (0.11, 0.11, 0.45), mat=PANTS, depth=2))
-    P(prim('sphere', (sx * 0.13, -0.05, 0.05), (0.12, 0.2, 0.08), mat=DARK))
-P(prim('cone', (0, 0, 0.95), (1, 0.8, 1), mat=PANTS, radius1=0.3, radius2=0.27, depth=0.25))
-P(prim('cone', (0, 0, 1.22), (1, 0.72, 1), mat=JACKET, radius1=0.25, radius2=0.31, depth=0.6))
-P(prim('cube', (0, -0.21, 1.25), (0.07, 0.02, 0.28), mat=SHIRT))
-P(prim('cube', (0, -0.232, 1.25), (0.01, 0.01, 0.27), mat=GOLD))
-P(prim('cyl', (0, 0, 1.56), (0.075, 0.075, 0.08), mat=SKIN, depth=2))
-# arms (fists clenched at sides, slightly flared)
+    chain([(sx * 0.2, 0.06, 0.075), (sx * 0.2, 0.0, 0.08), (sx * 0.205, -0.08, 0.065), (sx * 0.205, -0.15, 0.05)],
+          [(0.055, 0.06), (0.065, 0.07), (0.065, 0.055), (0.05, 0.04)], SHOE)
+    chain([(sx * 0.2, 0.09, 0.022), (sx * 0.205, -0.19, 0.022)], [(0.06, 0.018), (0.055, 0.018)], SOLE, levels=1)
+    chain([(sx * 0.2, 0.01, 0.13), (sx * 0.2, -0.02, 0.135)], [(0.075, 0.03), (0.07, 0.03)], SOLE, levels=1)  # sock cuff
+# --- torso (jacket) ---
+skin_obj("torso", [(0, 0, 0.98), (0, 0, 1.12), (0, 0, 1.3), (0, 0, 1.43), (0, 0, 1.52)],
+         [(0, 1), (1, 2), (2, 3), (3, 4)],
+         [(0.18, 0.13), (0.16, 0.115), (0.2, 0.13), (0.21, 0.125), (0.09, 0.08)], JACKET)
+P(prim('cube', (0, -0.135, 1.2), (0.055, 0.012, 0.25), (math.radians(-3), 0, 0), mat=SHIRT))
+P(prim('cube', (0, -0.15, 1.2), (0.008, 0.008, 0.25), (math.radians(-3), 0, 0), mat=GOLD, coll=NOLINE))
+P(prim('cube', (0, -0.11, 0.98), (0.2, 0.06, 0.03), mat=DARK))  # belt
+P(prim('cube', (0, -0.165, 0.98), (0.035, 0.01, 0.028), mat=GOLD))
+P(prim('cyl', (0, 0, 1.6), (0.065, 0.06, 0.08), mat=SKIN, depth=2))
+
+# --- hands: clenched fist built from finger chains (right-hand local frame, x>0 side) ---
+def fist(sx, parent):
+    """Wrist at origin, hand points down (-z), back of hand faces outward (+x*sx), thumb forward (-y)."""
+    V = [(0, 0, 0), (0, 0, -0.045)]; E = [(0, 1)]; R = [(0.032, 0.038), (0.03, 0.05)]
+    for k, y in enumerate((-0.03, -0.01, 0.01, 0.03)):
+        ln = 1 - abs(k - 1.2) * 0.06
+        pts = [(0.012, y, -0.09), (-0.012, y, -0.118 * ln), (-0.04, y, -0.115 * ln), (-0.048, y, -0.09 * ln)]
+        b = len(V); V += pts
+        rr = 0.0125 if k < 3 else 0.0105
+        R += [rr * 1.05, rr, rr * 0.95, rr * 0.85]
+        E += [(1, b)] + [(b + i, b + i + 1) for i in range(3)]
+    b = len(V)  # thumb: base on palm side, wraps across the front of the fingers
+    V += [(-0.015, -0.035, -0.02), (-0.035, -0.05, -0.055), (-0.05, -0.04, -0.08), (-0.052, -0.02, -0.092)]
+    R += [0.018, 0.015, 0.0125, 0.011]
+    E += [(1, b)] + [(b + i, b + i + 1) for i in range(3)]
+    V = [(x * sx, y, z) for (x, y, z) in V]
+    return skin_obj("fist", V, E, R, SKIN, parent=parent)
+
+# --- arms: shoulder → elbow → wrist, sleeve cuff, fist ---
 ARMS = []
 for sx in (-1, 1):
     a = bpy.data.objects.new("shoulder", None); sc.collection.objects.link(a)
-    a.parent = CH; a.location = (sx * 0.34, 0, 1.47)
-    up = prim('cyl', (0, 0, -0.3), (0.07, 0.07, 0.3), mat=JACKET, depth=2); up.parent = a
-    cuff = prim('cyl', (0, 0, -0.58), (0.09, 0.09, 0.03), mat=GOLD, depth=2); cuff.parent = a
-    fist = prim('sphere', (0, -0.01, -0.68), (0.085, 0.085, 0.09), mat=SKIN); fist.parent = a
-    sh = prim('sphere', (0, 0, 0), (0.1, 0.1, 0.1), mat=JACKET); sh.parent = a
-    a.rotation_euler = (0, sx * 0.22, 0)
+    a.parent = CH; a.location = (sx * 0.22, 0, 1.45)
+    chain([(0, 0, 0), (sx * 0.05, 0.0, -0.14), (sx * 0.08, 0.03, -0.29), (sx * 0.1, 0.0, -0.44), (sx * 0.11, -0.03, -0.5)],
+          [(0.085, 0.08), (0.07, 0.07), (0.06, 0.062), (0.055, 0.055), (0.062, 0.062)], JACKET, parent=a)
+    cuff = prim('cyl', (sx * 0.112, -0.035, -0.52), (0.058, 0.058, 0.018), (0.05, sx * -0.15, 0), mat=GOLD, depth=2); cuff.parent = a
+    h = fist(sx, a); h.location = (sx * 0.115, -0.04, -0.525); h.rotation_euler = (0.1, sx * -0.12, sx * 0.5); h.scale = (1.35, 1.35, 1.35)
+    a.rotation_euler = (0, sx * 0.12, 0)
     ARMS.append((a, sx))
 
 HEAD = bpy.data.objects.new("head", None); sc.collection.objects.link(HEAD)
@@ -211,14 +260,96 @@ for x, r, m in ((-14, 9, HILL2), (6, 11, HILL2), (16, 8, HILL2)):
     prim('sphere', (x, 30, -r * 0.55), (r, 3, r), mat=m, coll=NOLINE)
 for x, r in ((-8, 7), (9, 7.5)):
     prim('sphere', (x, 18, -r * 0.6), (r, 3, r), mat=HILL, coll=NOLINE)
-GROUND = toon("ground", (0.32, 0.55, 0.35))
-prim('cyl', (0, 0, -0.5), (30, 30, 0.5), mat=GROUND, coll=NOLINE, depth=2, vertices=96)
-# grass tufts near the feet (outlined)
-GRASS = toon("grass", (0.35, 0.68, 0.38))
-for i in range(40):
-    a = random.random() * 6.28; r = 0.6 + random.random() * 3.5
-    prim('cone', (math.cos(a) * r, math.sin(a) * r + 0.5, 0.06), (1, 1, 1),
-         (random.uniform(-0.3, 0.3), random.uniform(-0.3, 0.3), 0), mat=GRASS, radius1=0.04, radius2=0, depth=0.14, vertices=5, smooth=False)
+# ground: patchy toon greens (noise) so gaps between blades read as field, not flat colour
+gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+gn = gm.node_tree.nodes; gn.clear(); gl = gm.node_tree.links
+go = gn.new('ShaderNodeOutputMaterial'); ge_ = gn.new('ShaderNodeEmission')
+tc2 = gn.new('ShaderNodeTexCoord'); nz = gn.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35
+nz.inputs['Detail'].default_value = 3
+gr = gn.new('ShaderNodeValToRGB'); gr.color_ramp.interpolation = 'CONSTANT'
+gr.color_ramp.elements[0].color = (0.13, 0.30, 0.15, 1); gr.color_ramp.elements[1].position = 0.5
+gr.color_ramp.elements[1].color = (0.20, 0.42, 0.20, 1)
+gl.new(tc2.outputs['Object'], nz.inputs['Vector']); gl.new(nz.outputs['Fac'], gr.inputs[0])
+gl.new(gr.outputs['Color'], ge_.inputs['Color']); gl.new(ge_.outputs[0], go.inputs['Surface'])
+prim('cyl', (0, 0, -0.5), (30, 30, 0.5), mat=gm, coll=NOLINE, depth=2, vertices=96)
+
+# grass field: ~60k curved tapered blades, root→tip colour gradient, per-blade hue jitter, wind via vertex update
+import numpy as np
+rng = np.random.default_rng(11)
+NB = 60000
+u = rng.random(NB)
+gx = rng.uniform(-5.5, 5.5, NB)
+gy = -3.8 + (u ** 1.6) * 14.0          # denser near camera
+keep = (np.abs(gx) < 2.2 + (gy + 3.8) * 0.45)
+gx, gy = gx[keep], gy[keep]; NB = len(gx)
+rc = np.hypot(gx, gy)
+hgt = rng.uniform(0.07, 0.22, NB) * (1 + 0.5 * np.clip((gy + 1) / 8, 0, 1))
+hgt *= np.where(rc < 0.45, 0.35, 1.0)  # trampled around the feet
+wid = rng.uniform(0.008, 0.016, NB)
+yaw = rng.uniform(0, np.pi, NB)
+lean = rng.uniform(-0.6, 0.6, NB); leanyaw = rng.uniform(0, 2 * np.pi, NB)
+SEG = [0.0, 0.35, 0.7]; TW = [1.0, 0.75, 0.45]
+nv_b = 2 * len(SEG) + 1
+verts = np.zeros((NB, nv_b, 3), np.float32); hrel = np.zeros((NB, nv_b), np.float32)
+ca, sa = np.cos(yaw), np.sin(yaw)
+lx, ly = np.cos(leanyaw), np.sin(leanyaw)
+for j, (hz, tw) in enumerate(zip(SEG + [1.0], TW + [0])):
+    bend = lean * hz * hz * hgt
+    cx_ = gx + lx * bend; cy_ = gy + ly * bend; cz = hgt * hz * (1 - 0.15 * lean ** 2)
+    if j < len(SEG):
+        for sgn, k in ((-1, 2 * j), (1, 2 * j + 1)):
+            verts[:, k, 0] = cx_ + sgn * ca * wid * tw; verts[:, k, 1] = cy_ + sgn * sa * wid * tw; verts[:, k, 2] = cz
+            hrel[:, k] = hz
+    else:
+        verts[:, -1, 0] = cx_; verts[:, -1, 1] = cy_; verts[:, -1, 2] = cz; hrel[:, -1] = 1
+faces = []
+for j in range(len(SEG) - 1):
+    faces.append((2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2))
+faces.append((2 * (len(SEG) - 1), 2 * (len(SEG) - 1) + 1, nv_b - 1))
+off = (np.arange(NB) * nv_b)[:, None]
+allf = [tuple(int(o_) + i for i in f) for o_ in off[:, 0] for f in faces]
+gme = bpy.data.meshes.new("grass")
+gme.vertices.add(NB * nv_b); gme.vertices.foreach_set('co', verts.reshape(-1))
+gme.loops.add(sum(len(f) for f in allf)); gme.polygons.add(len(allf))
+loop_start = np.cumsum([0] + [len(f) for f in allf[:-1]]); gme.polygons.foreach_set('loop_start', loop_start)
+gme.loops.foreach_set('vertex_index', np.array([i for f in allf for i in f], np.int32))
+gme.update(calc_edges=True)
+# colours: root dark → tip light yellow-green, hue jitter per blade, warm sunset kiss on tips
+jit = rng.uniform(-1, 1, NB)[:, None]
+root = np.array([0.05, 0.16, 0.07]); tip = np.array([0.42, 0.72, 0.28]); warm = np.array([0.95, 0.72, 0.35])
+col = root[None, None] + (tip - root)[None, None] * (hrel[..., None] ** 0.8)
+col = col * (1 + 0.18 * jit[..., None]) + np.array([0.06, -0.02, -0.03]) * jit[..., None]
+col = col * (1 - 0.25 * hrel[..., None] ** 3) + warm * 0.25 * hrel[..., None] ** 3
+far = np.clip((gy - 2) / 9, 0, 1)[:, None, None]          # aerial perspective toward sunset haze
+col = col * (1 - 0.45 * far) + np.array([0.55, 0.38, 0.45]) * 0.45 * far
+ca_ = gme.color_attributes.new('gcol', 'FLOAT_COLOR', 'POINT')
+rgba = np.concatenate([col.reshape(-1, 3), np.ones((NB * nv_b, 1))], 1).astype(np.float32)
+ca_.data.foreach_set('color', rgba.reshape(-1))
+GM = bpy.data.materials.new("grassm"); GM.use_nodes = True
+nn = GM.node_tree.nodes; nn.clear(); ll = GM.node_tree.links
+oo = nn.new('ShaderNodeOutputMaterial'); ee = nn.new('ShaderNodeEmission'); at = nn.new('ShaderNodeAttribute')
+at.attribute_name = 'gcol'; ll.new(at.outputs['Color'], ee.inputs['Color']); ll.new(ee.outputs[0], oo.inputs['Surface'])
+gme.materials.append(GM)
+GRASS_O = bpy.data.objects.new("grass", gme); NOLINE.objects.link(GRASS_O)
+G_BASE = verts.reshape(-1, 3).copy(); G_H = (hrel.reshape(-1) ** 2) * np.repeat(hgt, nv_b)
+G_PH = np.repeat(gx * 1.3 + gy * 0.7, nv_b)
+rdir = np.stack([gx, gy], 1) / np.maximum(rc, 0.1)[:, None]; G_RD = np.repeat(rdir, nv_b, 0)
+G_FALL = np.repeat(np.exp(-rc / 1.6), nv_b)
+
+def wind(t, power, burst_k):
+    sway = (0.25 + 0.15 * np.sin(t * 2.1 + G_PH)) * np.sin(t * 3.3 + G_PH * 0.9) * G_H
+    push = (0.9 * power * G_FALL + 1.6 * burst_k * G_FALL) * G_H * (1 + 0.2 * np.sin(t * 20 + G_PH * 3))
+    co = G_BASE.copy()
+    co[:, 0] += sway * 0.8 + push * G_RD[:, 0] * 3
+    co[:, 1] += sway * 0.4 + push * G_RD[:, 1] * 3
+    co[:, 2] -= (np.abs(push) * 1.2) * (G_H > 0)
+    gme.vertices.foreach_set('co', co.reshape(-1)); gme.update()
+# a few tiny wild flowers
+FL1, _ = flat("fl1", (1.0, 0.95, 0.85)); FL2, _ = flat("fl2", (1.0, 0.85, 0.3))
+for i in range(120):
+    x = random.uniform(-3, 3); y = random.uniform(-2.5, 6)
+    if math.hypot(x, y) < 0.6: continue
+    prim('ico', (x, y, random.uniform(0.08, 0.17)), mat=random.choice((FL1, FL2)), coll=NOLINE, subdivisions=1, radius=0.012)
 
 # ---------------- effects ----------------
 aura_m = bpy.data.materials.new("aura"); aura_m.use_nodes = True
@@ -253,6 +384,8 @@ ROCKS = []
 for i in range(9):
     a = random.random() * 6.28; r = 0.7 + random.random() * 1.1
     s = prim('ico', (math.cos(a) * r, math.sin(a) * r, 0), mat=ROCK, subdivisions=1, smooth=False, radius=0.05 + random.random() * 0.07)
+    s.scale = (random.uniform(0.7, 1.3), random.uniform(0.7, 1.3), random.uniform(0.5, 0.9))
+    s.modifiers.new('d', 'DISPLACE').strength = 0.02
     ROCKS.append((s, a, r, random.random() * 0.5, random.random()))
 PETAL, _ = flat("petal", (1.0, 0.72, 0.82))
 PETALS = []
@@ -314,7 +447,8 @@ def setup(f):
         o.rotation_euler = (math.radians(-20 - 60 * power) + 0.2 * sw, 0, 0.3 * sw)
         o.location = (0.08 + k * 0.06, 0.17 + 0.2 * power, 1.42 + 0.1 * power)
     for (a, sx) in ARMS:
-        a.rotation_euler = (0, sx * (0.22 + 0.12 * power), 0)
+        a.rotation_euler = (0, sx * (0.12 + 0.1 * power), 0)
+    wind(t, power, ease((f - 34) / 8) * (1 - ease((f - 50) / 22)) if burst else 0)
     CH.location.z = 0.0 + (0.04 * math.sin(t * 40) * power * 0.3)
     # rim colour shifts to gold with power
     for (rimc, add) in RIM_NODES:
@@ -331,7 +465,7 @@ def setup(f):
     AURA_EM.inputs['Strength'].default_value = 1.2 + 1.3 * power
     RING_O.scale = [0.3 + 2.2 * power + (0.8 * ease((f - 34) / 10) if burst else 0)] * 2 + [1]
     RING_EM.inputs['Strength'].default_value = 3 * power
-    RING_O.hide_render = power < 0.05
+    RING_O.hide_render = power < 0.3
     for (s, a, r, ph, sp) in SPARKS:
         cyc = (t * sp * (0.6 + power * 1.6) + ph) % 1.0
         s.location = (math.cos(a + t) * r, math.sin(a + t) * r, cyc * 3.0)

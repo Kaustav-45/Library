@@ -12,12 +12,13 @@ for fn in files:
     im = np.asarray(Image.open(os.path.join(SRC, fn)).convert('RGB')).astype(np.float32) / 255
     H, W, _ = im.shape
     # bloom
-    lum = im.max(axis=2, keepdims=True)
-    bright = im * np.clip((lum - 0.72) / 0.28, 0, 1)
+    mx = im.max(axis=2, keepdims=True); mn = im.min(axis=2, keepdims=True)
+    sat = (mx - mn) / np.maximum(mx, 1e-4)
+    bright = im * np.clip((mx - 0.85) / 0.15, 0, 1) * np.clip((sat - 0.35) / 0.3, 0, 1)
     small = bright[::4, ::4]
     b = np.stack([gaussian_filter(small[..., c], 10) for c in range(3)], -1)
     b = np.repeat(np.repeat(b, 4, 0), 4, 1)[:H, :W]
-    out = im + 0.9 * b
+    out = im + 0.6 * b
     # speed lines (from burst on)
     if f >= 34:
         rnd = random.Random(f)

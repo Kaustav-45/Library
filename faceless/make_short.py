@@ -1717,6 +1717,9 @@ REGIONS = {
     'florida': dict(box=(-82.6, -75.8, 23.8, 30.6), coast='assets/f19/coast_fl.json', lat0=27.2, k=4.2, style='desert',
                     cities={'FT. LAUDERDALE': (-80.15, 26.07)},
                     seas=[('Atlantic Ocean', -77.3, 28.8), ('FLORIDA', -81.6, 28.3), ('Bahamas', -77.0, 25.0), ('Florida Keys', -81.1, 24.45)]),
+    'alaska': dict(box=(-175.0, -140.0, 62.0, 76.0), coast='assets/bay/coast_ak.json', lat0=69.0, k=3.0, style='arctic',
+                   cities={'POINT BARROW': (-156.79, 71.29)},
+                   seas=[('Arctic Ocean', -155.0, 72.9), ('Chukchi Sea', -168.0, 70.0), ('Beaufort Sea', -146.0, 71.4), ('ALASKA', -153.0, 67.5), ('SIBERIA', -172.0, 66.6)]),
     'med': dict(box=(10.0, 27.5, 23.5, 42.5), coast='assets/lbg/coast.json', lat0=33.0, k=3.2, style='desert',
                 cities={'NAPLES': (14.27, 40.85), 'SOLUCH BASE': (20.25, 31.87)},
                 seas=[('Mediterranean Sea', 17.6, 35.2), ('LIBYA', 15.8, 29.6), ('SAHARA DESERT', 21.0, 27.2), ('ITALY', 16.3, 41.2), ('Sicily', 14.1, 37.55)]),
@@ -1737,14 +1740,18 @@ def geo_base(name):
             return m
         from scipy import ndimage
         q = 4; dist = ndimage.distance_transform_edt(np.asarray(land_mask(q)) == 0)
-        desert = R.get('style') == 'desert'
-        sea = np.array((22, 50, 66) if desert else mix(BG0, (40, 58, 64), 0.7), np.float32); lit = np.array((70, 120, 134) if desert else mix(CREAM, GOLD, 0.3), np.float32)
+        desert = R.get('style') in ('desert', 'arctic'); arctic = R.get('style') == 'arctic'
+        sea = np.array((18, 32, 46) if arctic else (22, 50, 66) if desert else mix(BG0, (40, 58, 64), 0.7), np.float32)
+        lit = np.array((150, 178, 196) if arctic else (70, 120, 134) if desert else mix(CREAM, GOLD, 0.3), np.float32)
         rip = ((dist % 9 < 1.3) & (dist < 40)).astype(np.float32) * np.clip(1 - dist / 40, 0, 1) * (0.25 if desert else 0.35)
         if desert: rip = rip + np.clip(1 - dist / 6, 0, 1) * 0.5
         small = Image.fromarray(np.clip(sea[None, None] * (1 - rip[..., None]) + lit[None, None] * rip[..., None], 0, 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC)
         land = land_mask(1); rng = np.random.default_rng(5)
         noise = np.asarray(Image.fromarray((rng.random((Hb // 16, Wb // 16)) * 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC), np.float32)[..., None] / 255
-        if R.get('style') == 'desert':                                  # sand with dunes and darker rock
+        if R.get('style') == 'arctic':                                  # snow and ice
+            n2 = np.asarray(Image.fromarray((rng.random((Hb // 60, Wb // 60)) * 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC), np.float32)[..., None] / 255
+            paper = np.array((214, 222, 228), np.float32)[None, None] * (0.84 + 0.08 * noise + 0.08 * n2)
+        elif R.get('style') == 'desert':                                # sand with dunes and darker rock
             n2 = np.asarray(Image.fromarray((rng.random((Hb // 60, Wb // 60)) * 255).astype(np.uint8)).resize((Wb, Hb), Image.BICUBIC), np.float32)[..., None] / 255
             paper = np.array((206, 168, 110), np.float32)[None, None] * (0.78 + 0.14 * noise + 0.16 * n2)
         else:
@@ -1824,6 +1831,11 @@ def geo_map(img, sc, lt, tt):
         x, y = T(lon, lat); r = 16 * p_
         d.ellipse([x - r - 10, y - r - 10, x + r + 10, y + r + 10], fill=RED + (110,)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED + (255,), outline=CREAM + (255,), width=4)
         text_c(d, (x, y + 52), lab_, font('anton', int(48 * min(p_, 1))), CREAM + (255,), stroke=6, sfill=INK)
+    for i, (txt, tk) in enumerate(sc.get('ticker', [])):                # sightings appearing one by one
+        q = back((lt - tk) / 0.3)
+        if q > 0.02:
+            y_ = 700 + i * 78; d.rounded_rectangle([60, y_ - 32, 60 + 300 * q, y_ + 32], 18, fill=INK + (215,))
+            if q > 0.8: d.text((84, y_), txt, font=font('anton', 46), fill=GOLD + (255,), anchor='lm')
     hot = sc.get('hot', [])
     for i, (nm, (lon, lat)) in enumerate(CITY.items()):
         x, y = T(lon, lat); p = back((lt - 0.2 - i * 0.12) / 0.35)
@@ -1852,6 +1864,31 @@ def geo_map(img, sc, lt, tt):
         sh = im.copy(); sh.putalpha(im.getchannel('A').point(lambda v: v * 0.35)); sh = Image.composite(Image.new('RGBA', im.size, (0, 0, 0, 255)), Image.new('RGBA', im.size, (0, 0, 0, 0)), sh.getchannel('A')).filter(ImageFilter.GaussianBlur(6 * S))
         img.alpha_composite(sh, (int(x * S - im.width / 2 + 30 * S), int(y * S - im.height / 2 + 40 * S)))
         img.alpha_composite(im, (int(x * S - im.width / 2), int(y * S - im.height / 2)))
+    for cd in sc.get('cards', []):                                     # real photos pinned to the map like snapshots
+        p_ = back((lt - cd.get('t', 0.5)) / 0.4)
+        if p_ <= 0.02: continue
+        key = ('card', cd['img'], cd.get('w', 360))
+        if key not in _geo:
+            ph = Image.open(os.path.join(HERE, cd['img'])).convert('RGB'); cw0, ch0 = ph.size; ar = 4 / 3
+            if cw0 / ch0 > ar: nw = int(ch0 * ar); ph = ph.crop(((cw0 - nw) // 2, 0, (cw0 - nw) // 2 + nw, ch0))
+            else: nh = int(cw0 / ar); ph = ph.crop((0, (ch0 - nh) // 2, cw0, (ch0 - nh) // 2 + nh))
+            w_ = int(cd.get('w', 360) * S); ph = ph.resize((w_, int(w_ / ar)), Image.LANCZOS)
+            bd = int(14 * S); card = Image.new('RGBA', (ph.width + 2 * bd, ph.height + 2 * bd + int(36 * S)), (244, 240, 230, 255)); card.paste(ph, (bd, bd))
+            if cd.get('caption'):
+                cdd = ImageDraw.Draw(card); cdd.text((card.width // 2, card.height - int(26 * S)), cd['caption'], font=font('anton', 30), fill=INK, anchor='mm')
+            _geo[key] = card
+        card = _geo[key]
+        if cd.get('path'):
+            kk = ease((lt - cd.get('t', 0.5)) / max(0.1, cd.get('dur', 3.0))); pts = [T(*q) for q in cd['path']]
+            (x, y) = along(pts, max(kk, 0.001))[-1]
+        else:
+            x, y = T(*cd['at'])
+        x += cd.get('dx', 0); y += cd.get('dy', -170)
+        im_ = card.resize((max(2, int(card.width * min(p_, 1))), max(2, int(card.height * min(p_, 1)))), Image.BILINEAR).rotate(cd.get('rot', -4) + math.sin(lt * 1.3) * 1.2, resample=Image.BICUBIC, expand=True)
+        if cd.get('alpha', 1.0) < 1: im_.putalpha(im_.getchannel('A').point(lambda v: int(v * cd['alpha'])))
+        shd = Image.new('RGBA', im_.size, (0, 0, 0, 0)); shd.putalpha(im_.getchannel('A').point(lambda v: int(v * 0.45))); shd = shd.filter(ImageFilter.GaussianBlur(8 * S))
+        img.alpha_composite(shd, (int(x * S - im_.width / 2 + 14 * S), int(y * S - im_.height / 2 + 18 * S)))
+        img.alpha_composite(im_, (int(x * S - im_.width / 2), int(y * S - im_.height / 2)))
     img.alpha_composite(grains[int(tt * 24) % len(grains)])
 
 # ----- Tulip mania: the Semper Augustus sprite, a price chart, coins and a balance -----

@@ -1,0 +1,485 @@
+{
+ "title": "The Ghost Ship Baychimo",
+ "style": "fast",
+ "gap": 0.15,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Baychimo": "Baycheemo",
+  "Inuit": "Inoowit"
+ },
+ "scenes": [
+  {
+   "say": "In 1931, this ship was abandoned in the Arctic ice... and then it kept drifting, alone, for 38 years.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/trapped.jpg",
+   "f0": [
+    0.45,
+    0.55
+   ],
+   "f1": [
+    0.5,
+    0.52
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "THE GHOST SHIP OF THE ARCTIC"
+  },
+  {
+   "say": "She was the Baychimo, a steamer trading furs for the Hudson's Bay Company.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/cnews.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.62,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "SS BAYCHIMO"
+  },
+  {
+   "say": "In late 1931, sea ice trapped her near Point Barrow, Alaska, the top of North America.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "alaska",
+   "f0": [
+    -158.0,
+    70.6
+   ],
+   "f1": [
+    -157.4,
+    71.3
+   ],
+   "zoom": [
+    1.0,
+    1.7
+   ],
+   "pins": [
+    [
+     -157.15,
+     71.12,
+     "TRAPPED \u00b7 1931",
+     1.0
+    ]
+   ],
+   "cards": [
+    {
+     "img": "assets/bay/trapped.jpg",
+     "at": [
+      -157.15,
+      71.12
+     ],
+     "t": 1.6,
+     "w": 340,
+     "dy": 260,
+     "caption": "BAYCHIMO IN THE ICE"
+    }
+   ]
+  },
+  {
+   "say": "Some of the crew were flown out. The rest built a hut on the ice, and waited.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/supplies2.jpg",
+   "f0": [
+    0.35,
+    0.55
+   ],
+   "f1": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "CAMP ON THE ICE"
+  },
+  {
+   "say": "Then, on November 24th, a massive blizzard hit. When it cleared... the ship was gone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/stern.jpg",
+   "f0": [
+    0.5,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.2,
+   "banner": "NOV 24, 1931 \u00b7 GONE"
+  },
+  {
+   "say": "Days later, she was spotted about 45 miles away. The company took the furs, and left her for dead.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/supplies1.jpg",
+   "f0": [
+    0.3,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "ABANDONED"
+  },
+  {
+   "say": "But the Baychimo would not sink. For decades, people kept seeing her, drifting with no crew.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "alaska",
+   "f0": [
+    -158.6,
+    71.3
+   ],
+   "f1": [
+    -158.4,
+    71.35
+   ],
+   "zoom": [
+    1.5,
+    1.6
+   ],
+   "cards": [
+    {
+     "img": "assets/bay/baychimo.jpg",
+     "path": [
+      [
+       -157.2,
+       71.15
+      ],
+      [
+       -158.6,
+       71.4
+      ],
+      [
+       -160.3,
+       70.95
+      ],
+      [
+       -158.8,
+       70.75
+      ]
+     ],
+     "t": 0.3,
+     "dur": 4.5,
+     "w": 320,
+     "dy": 240,
+     "alpha": 0.8,
+     "caption": "SIGHTED AGAIN"
+    }
+   ],
+   "ticker": [
+    [
+     "1932",
+     0.6
+    ],
+    [
+     "1933",
+     1.1
+    ],
+    [
+     "1934",
+     1.6
+    ],
+    [
+     "1935",
+     2.1
+    ],
+    [
+     "1939",
+     2.6
+    ],
+    [
+     "1962",
+     3.1
+    ]
+   ],
+   "seas": [
+    [
+     "Arctic Ocean",
+     -157.0,
+     72.6
+    ],
+    [
+     "Chukchi Sea",
+     -163.0,
+     71.0
+    ]
+   ]
+  },
+  {
+   "say": "In 1933, Inuit hunters even sheltered aboard her for days during a storm.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/bow1933.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.52,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "1933 \u00b7 STILL AFLOAT"
+  },
+  {
+   "say": "The last sighting came in 1969, between Point Barrow and Icy Cape. Thirty-eight years after she was abandoned.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "alaska",
+   "f0": [
+    -159.3,
+    71.2
+   ],
+   "f1": [
+    -159.3,
+    71.15
+   ],
+   "zoom": [
+    1.6,
+    1.7
+   ],
+   "cities": {
+    "POINT BARROW": [
+     -156.79,
+     71.29
+    ],
+    "ICY CAPE": [
+     -161.9,
+     70.33
+    ]
+   },
+   "flight": [
+    [
+     -156.79,
+     71.29
+    ],
+    [
+     -159.0,
+     71.05
+    ],
+    [
+     -161.9,
+     70.33
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    1.8
+   ],
+   "pins": [
+    [
+     -159.0,
+     71.05,
+     "LAST SEEN \u00b7 1969",
+     1.9
+    ]
+   ],
+   "label": "38 YEARS ADRIFT"
+  },
+  {
+   "say": "In 2006, Alaska began a project to find her. She has never been found.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/baychimo.jpg",
+   "f0": [
+    0.22,
+    0.55
+   ],
+   "f1": [
+    0.3,
+    0.52
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "NEVER FOUND"
+  },
+  {
+   "say": "Somewhere out there, the Baychimo may still be drifting. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/bay/trapped.jpg",
+   "f0": [
+    0.6,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.55
+   ],
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "banner": "SS BAYCHIMO \u00b7 1931 \u2013 ?"
+  }
+ ]
+}

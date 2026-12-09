@@ -4007,6 +4007,15 @@ def cinema(img, sc, lt, tt):
     vig, grains = cine_overlays()
     img.alpha_composite(vig); img.alpha_composite(grains[int(tt * 24) % len(grains)])
     if sc.get('trace') or sc.get('marks'): cine_marks(img, sc, lt, I2S)
+    if sc.get('counter'):                                               # a big number counting up (days, miles...)
+        cn = sc['counter']; k_ = ease((lt - cn.get('t0', 0.2)) / max(0.1, cn.get('t1', 3.0) - cn.get('t0', 0.2)))
+        val = int(round(cn['from'] + (cn['to'] - cn['from']) * k_)); pfx = cn.get('prefix', '')
+        lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = SD(ImageDraw.Draw(lay)); yc = cn.get('y', 1250)
+        ld.rounded_rectangle([W / 2 - 330, yc - 140, W / 2 + 330, yc + 115], 40, fill=INK + (200,))
+        text_c(ld, (W / 2, yc - 40), f'{pfx}{val:,}', font('anton', 140), GOLD + (255,), stroke=6)
+        lab_ = cn.get('label', 'DAYS'); lab_ = lab_.replace('DAYS', 'DAY') if val == 1 else lab_
+        text_c(ld, (W / 2, yc + 78), lab_, font('anton', 42), CREAM + (255,))
+        img.alpha_composite(lay)
     for i, (gx, gy) in enumerate(sc.get('glows', [])):
         x, y = I2S(gx, gy); k = ease((lt - 0.3 - i * 0.08) / 0.8) * (0.75 + 0.25 * math.sin(lt * 4 + i))
         if k > 0: glow_at(img, None, x, y, 120 * (0.6 + 0.4 * k), k)

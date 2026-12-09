@@ -1,0 +1,413 @@
+{
+ "title": "Hachiko",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Hachiko": "Hahchikoh",
+  "Hachiko's": "Hahchikoh's",
+  "Ueno": "Oo-eh-no"
+ },
+ "scenes": [
+  {
+   "say": "This dog waited for his owner at a train station, every single day, for almost ten years. Wait for the ending.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/faithful.png",
+   "f0": [
+    0.5,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.36
+   ],
+   "zoom": [
+    1.25,
+    1.05
+   ],
+   "banner": "HACHIKO \u00b7 TOKYO"
+  },
+  {
+   "say": "His owner was Professor Ueno, who taught at Tokyo's university.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/ueno.jpg",
+   "f0": [
+    0.5,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.3
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "PROF. HIDESABURO UENO"
+  },
+  {
+   "say": "Every evening, Hachiko met him at Shibuya Station when his train came home.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/station1933.png",
+   "f0": [
+    0.45,
+    0.55
+   ],
+   "f1": [
+    0.52,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "SHIBUYA STATION"
+  },
+  {
+   "say": "Then, in May 1925, the professor died suddenly at work.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/hachiko/ueno2.jpg",
+   "f0": [
+    0.5,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.32
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "MAY 21, 1925"
+  },
+  {
+   "say": "He never came home. But Hachiko didn't know that.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/faithful.png",
+   "f0": [
+    0.5,
+    0.13
+   ],
+   "f1": [
+    0.5,
+    0.11
+   ],
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "banner": "HE NEVER CAME HOME"
+  },
+  {
+   "say": "So the next evening, Hachiko went back to the station... and waited.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/station1933.png",
+   "f0": [
+    0.45,
+    0.62
+   ],
+   "f1": [
+    0.47,
+    0.6
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "counter": {
+    "from": 1,
+    "to": 2,
+    "label": "DAYS WAITING",
+    "t0": 0.5,
+    "t1": 3.5
+   }
+  },
+  {
+   "say": "And the next day. And the next. Commuters began to notice the dog who never left.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/inoue.jpg",
+   "f0": [
+    0.27,
+    0.55
+   ],
+   "f1": [
+    0.34,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "counter": {
+    "from": 2,
+    "to": 900,
+    "label": "DAYS WAITING",
+    "t0": 0.3
+   }
+  },
+  {
+   "say": "Some people fed him. Others chased him away. He always came back.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/station1933.png",
+   "f0": [
+    0.62,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.52
+   ],
+   "zoom": [
+    1.05,
+    1.0
+   ],
+   "counter": {
+    "from": 900,
+    "to": 2200,
+    "label": "DAYS WAITING",
+    "t0": 0.3
+   }
+  },
+  {
+   "say": "A newspaper told his story, and all of Japan fell in love with him.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/hamano.png",
+   "f0": [
+    0.45,
+    0.6
+   ],
+   "f1": [
+    0.5,
+    0.58
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 2200,
+    "to": 3300,
+    "label": "DAYS WAITING",
+    "t0": 0.3
+   }
+  },
+  {
+   "say": "In March 1935, Hachiko died... still waiting, after nearly ten years.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/faithful.png",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "counter": {
+    "from": 3300,
+    "to": 3578,
+    "label": "DAYS HE WAITED",
+    "t0": 0.3,
+    "t1": 2.5
+   }
+  },
+  {
+   "say": "Today, a monument to Hachiko stands right beside his owner's grave. Together again.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hachiko/grave.jpg",
+   "f0": [
+    0.55,
+    0.5
+   ],
+   "f1": [
+    0.62,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "TOGETHER AGAIN"
+  },
+  {
+   "say": "Follow Odd Archive, for more true stories like this.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hachiko/faithful.png",
+   "f0": [
+    0.5,
+    0.36
+   ],
+   "f1": [
+    0.5,
+    0.3
+   ],
+   "zoom": [
+    1.05,
+    1.25
+   ],
+   "banner": "HACHIKO \u00b7 1923\u20131935"
+  }
+ ]
+}

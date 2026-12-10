@@ -1,0 +1,498 @@
+{
+ "title": "Titanic minute by minute",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {},
+ "scenes": [
+  {
+   "say": "The Titanic took two hours and forty minutes to sink. Here's what happened, minute by minute.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/titanic/stower.jpg",
+   "f0": [
+    0.55,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.15,
+    1.0
+   ],
+   "banner": "TITANIC \u00b7 APRIL 1912"
+  },
+  {
+   "say": "April 1912. The largest ship in the world sets off on her first voyage, with over 2,200 people aboard.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/titanic3.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.62,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "banner": "RMS TITANIC"
+  },
+  {
+   "say": "Four days later, she's racing across the freezing North Atlantic, toward New York.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "f0": [
+    -14.0,
+    49.0
+   ],
+   "f1": [
+    -42.0,
+    44.0
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "cities": {
+    "SOUTHAMPTON": [
+     -1.4,
+     50.9
+    ],
+    "NEW YORK": [
+     -74.0,
+     40.7
+    ]
+   },
+   "seas": [
+    [
+     "NORTH ATLANTIC",
+     -30.0,
+     47.0
+    ],
+    [
+     "EUROPE",
+     2.0,
+     46.0
+    ],
+    [
+     "NORTH AMERICA",
+     -80.0,
+     47.0
+    ]
+   ],
+   "flight": [
+    [
+     -1.4,
+     50.9
+    ],
+    [
+     -1.62,
+     49.75
+    ],
+    [
+     -8.3,
+     51.6
+    ],
+    [
+     -30.0,
+     46.5
+    ],
+    [
+     -49.95,
+     41.73
+    ]
+   ],
+   "flight_t": [
+    0.2,
+    4.3
+   ],
+   "sprite_img": "assets/titanic/ship_sprite.png",
+   "sprite_upright": true,
+   "sprite_faces": "right",
+   "sprite_w": 170,
+   "pins": [
+    [
+     -49.95,
+     41.73,
+     "ICEBERG ZONE",
+     4.3
+    ]
+   ],
+   "label": "APRIL 14, 1912"
+  },
+  {
+   "say": "11:40 PM. The lookouts spot an iceberg, dead ahead. It's too late.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/browne_bow.jpg",
+   "f0": [
+    0.55,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "shake": 0.4,
+   "counter": {
+    "from": 1420,
+    "to": 1420,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "The ice rips open her side. Water pours into five compartments. She could only survive four.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/boatdeck.jpg",
+   "f0": [
+    0.35,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 1420,
+    "to": 1445,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "12:45 AM. The first lifeboat is lowered, with just 28 people. It could hold 65.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/collapsible.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 1445,
+    "to": 1485,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "There are only 20 lifeboats. Enough for barely half the people on board.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/boatdeck.jpg",
+   "f0": [
+    0.75,
+    0.45
+   ],
+   "f1": [
+    0.7,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 1485,
+    "to": 1520,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "The band keeps playing, as the deck tilts beneath their feet.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/nearer.png",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 1520,
+    "to": 1565,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "2:17 AM. The lights go out. The ship tears apart.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/titanic/stower.jpg",
+   "f0": [
+    0.6,
+    0.35
+   ],
+   "f1": [
+    0.62,
+    0.32
+   ],
+   "zoom": [
+    1.3,
+    1.45
+   ],
+   "shake": 0.5,
+   "counter": {
+    "from": 1565,
+    "to": 1577,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": true
+   }
+  },
+  {
+   "say": "2:20 AM. Titanic is gone. More than 1,500 people are lost in the freezing water.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/lifeboat_carpathia.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 1577,
+    "to": 1580,
+    "fmt": "clock",
+    "label": "auto-date",
+    "t0": 0.2,
+    "alarm": true
+   }
+  },
+  {
+   "say": "Hours later, newspapers reported she was being towed to safety. They were wrong.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "cinema",
+   "image": "assets/titanic/evening_world.jpg",
+   "f0": [
+    0.5,
+    0.18
+   ],
+   "f1": [
+    0.5,
+    0.3
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "NEWSPAPER \u00b7 APRIL 15, 1912"
+  },
+  {
+   "say": "The ship Carpathia rescued just over 700 survivors. Follow Odd Archive for more.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/titanic/crowds.jpg",
+   "f0": [
+    0.45,
+    0.55
+   ],
+   "f1": [
+    0.55,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "banner": "~700 SURVIVED \u00b7 1,500+ LOST"
+  }
+ ]
+}

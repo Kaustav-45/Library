@@ -4012,8 +4012,13 @@ def cinema(img, sc, lt, tt):
         val = int(round(cn['from'] + (cn['to'] - cn['from']) * k_)); pfx = cn.get('prefix', '')
         lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = SD(ImageDraw.Draw(lay)); yc = cn.get('y', 1250)
         ld.rounded_rectangle([W / 2 - 330, yc - 140, W / 2 + 330, yc + 115], 40, fill=INK + (200,))
-        text_c(ld, (W / 2, yc - 40), f'{pfx}{val:,}', font('anton', 140), GOLD + (255,), stroke=6)
+        if cn.get('fmt') == 'clock':                                       # minutes since midnight -> 11:40 PM
+            hh, mm = (val // 60) % 24, val % 60; shown = f"{(hh % 12) or 12}:{mm:02d} {'AM' if hh < 12 else 'PM'}"
+        else:
+            shown = f'{pfx}{val:,}'
+        text_c(ld, (W / 2, yc - 40), shown, font('anton', 140), (RED if cn.get('alarm') else GOLD) + (255,), stroke=6)
         lab_ = cn.get('label', 'DAYS'); lab_ = lab_.replace('DAYS', 'DAY') if val == 1 else lab_
+        if lab_ == 'auto-date': lab_ = 'APRIL 15, 1912' if val >= 1440 else 'APRIL 14, 1912'
         text_c(ld, (W / 2, yc + 78), lab_, font('anton', 42), CREAM + (255,))
         img.alpha_composite(lay)
     for i, (gx, gy) in enumerate(sc.get('glows', [])):

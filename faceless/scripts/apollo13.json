@@ -1,0 +1,380 @@
+{
+ "title": "Apollo 13",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {},
+ "scenes": [
+  {
+   "say": "Three astronauts were 200,000 miles from Earth... when their spaceship exploded.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/apollo13/moon.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.25
+   ],
+   "counter": {
+    "from": 0,
+    "to": 200000,
+    "label": "MILES FROM EARTH",
+    "t0": 0.3,
+    "t1": 2.6,
+    "alarm": false
+   }
+  },
+  {
+   "say": "April 1970. Apollo 13 launches for the Moon.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/apollo13/launch.jpg",
+   "f0": [
+    0.5,
+    0.55
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "banner": "APRIL 11, 1970"
+  },
+  {
+   "say": "On board: Jim Lovell, Jack Swigert and Fred Haise.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/apollo13/crew.jpg",
+   "f0": [
+    0.45,
+    0.4
+   ],
+   "f1": [
+    0.55,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "banner": "LOVELL \u00b7 SWIGERT \u00b7 HAISE"
+  },
+  {
+   "say": "Two days later, an oxygen tank explodes. Houston, we've had a problem.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/apollo13/mcc.jpg",
+   "f0": [
+    0.6,
+    0.5
+   ],
+   "f1": [
+    0.65,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.3,
+   "banner": "\"HOUSTON, WE'VE HAD A PROBLEM\""
+  },
+  {
+   "say": "Their spacecraft is crippled. Power and oxygen are draining away.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.35,
+   "visual": "cinema",
+   "image": "assets/apollo13/damaged.jpg",
+   "f0": [
+    0.45,
+    0.25
+   ],
+   "f1": [
+    0.45,
+    0.3
+   ],
+   "zoom": [
+    1.3,
+    1.1
+   ],
+   "banner": "OXYGEN TANK EXPLODED"
+  },
+  {
+   "say": "So they crawl into the tiny lunar lander, built for two men for two days, and use it as a lifeboat.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/apollo13/inside_lm.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "LIFEBOAT: AQUARIUS"
+  },
+  {
+   "say": "Then deadly carbon dioxide builds up. Engineers invent a fix, from plastic bags, cardboard and duct tape.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/apollo13/swigert_mailbox.jpg",
+   "f0": [
+    0.4,
+    0.55
+   ],
+   "f1": [
+    0.45,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "THE DUCT TAPE FIX"
+  },
+  {
+   "say": "They swing around the far side of the Moon, farther from Earth than any humans, before or since.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/apollo13/moon.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.3,
+    1.5
+   ],
+   "counter": {
+    "from": 200000,
+    "to": 248655,
+    "label": "MILES \u00b7 ALL-TIME RECORD",
+    "t0": 0.3,
+    "alarm": false
+   }
+  },
+  {
+   "say": "Freezing and exhausted, they race home. Four days after the explosion, three parachutes appear.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/apollo13/descend.jpg",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.45,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "counter": {
+    "from": 248655,
+    "to": 0,
+    "label": "MILES FROM EARTH",
+    "t0": 0.3,
+    "t1": 3.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "Splashdown. All three men are alive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/apollo13/splash.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "APRIL 17, 1970 \u00b7 ALL 3 ALIVE"
+  },
+  {
+   "say": "NASA called it a successful failure. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/apollo13/mcc_cheer.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "banner": "\"A SUCCESSFUL FAILURE\""
+  }
+ ]
+}

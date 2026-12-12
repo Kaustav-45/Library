@@ -1,0 +1,393 @@
+{
+ "title": "Hindenburg",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {},
+ "scenes": [
+  {
+   "say": "This was the largest aircraft ever built... and it burned to the ground in about 34 seconds.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hindenburg/disaster.jpg",
+   "f0": [
+    0.55,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.2,
+    1.0
+   ],
+   "counter": {
+    "from": 0,
+    "to": 34,
+    "label": "SECONDS",
+    "t0": 0.2,
+    "t1": 3.5,
+    "alarm": false
+   }
+  },
+  {
+   "say": "The Hindenburg was 804 feet long. Longer than three jumbo jets.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hindenburg/landing.jpg",
+   "f0": [
+    0.6,
+    0.1
+   ],
+   "f1": [
+    0.62,
+    0.09
+   ],
+   "zoom": [
+    2.4,
+    2.6
+   ],
+   "banner": "804 FEET LONG"
+  },
+  {
+   "say": "On May 6th, 1937, it floated over New York, at the end of a flight from Germany.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hindenburg/over_ny.jpg",
+   "f0": [
+    0.45,
+    0.3
+   ],
+   "f1": [
+    0.45,
+    0.4
+   ],
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "banner": "NEW YORK \u00b7 MAY 6, 1937"
+  },
+  {
+   "say": "That evening, crowds gathered in Lakehurst, New Jersey, to watch it land.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/hindenburg/landing.jpg",
+   "f0": [
+    0.5,
+    0.2
+   ],
+   "f1": [
+    0.5,
+    0.25
+   ],
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "banner": "LAKEHURST, NEW JERSEY"
+  },
+  {
+   "say": "At 7:25 PM, a flame appeared near the tail.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hindenburg/burning.jpg",
+   "f0": [
+    0.75,
+    0.3
+   ],
+   "f1": [
+    0.7,
+    0.32
+   ],
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "shake": 0.2,
+   "counter": {
+    "from": 0,
+    "to": 3,
+    "label": "SECONDS",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "The ship was filled with hydrogen. The fire tore through it in seconds.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hindenburg/burning2.jpg",
+   "f0": [
+    0.6,
+    0.4
+   ],
+   "f1": [
+    0.55,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "shake": 0.3,
+   "counter": {
+    "from": 3,
+    "to": 16,
+    "label": "SECONDS",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "People leapt from the windows as it crashed to the ground.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.5,
+   "visual": "cinema",
+   "image": "assets/hindenburg/navy_disaster.png",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.4,
+   "counter": {
+    "from": 16,
+    "to": 28,
+    "label": "SECONDS",
+    "t0": 0.2,
+    "alarm": true
+   }
+  },
+  {
+   "say": "In about 34 seconds, it was gone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/hindenburg/burns_after.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "counter": {
+    "from": 28,
+    "to": 34,
+    "label": "SECONDS",
+    "t0": 0.2,
+    "alarm": true
+   }
+  },
+  {
+   "say": "Thirty-six people died. But amazingly, 62 of the 97 people on board survived.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/hindenburg/survivor.jpg",
+   "f0": [
+    0.45,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "62 OF 97 SURVIVED"
+  },
+  {
+   "say": "A reporter, recording on the scene, broke down. Oh, the humanity!",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/hindenburg/wreck_burning.jpg",
+   "f0": [
+    0.45,
+    0.3
+   ],
+   "f1": [
+    0.55,
+    0.3
+   ],
+   "zoom": [
+    1.6,
+    1.7
+   ],
+   "banner": "\"OH, THE HUMANITY!\""
+  },
+  {
+   "say": "It was the end of the age of giant airships. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/hindenburg/wreckage.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "THE END OF THE AIRSHIP ERA"
+  }
+ ]
+}

@@ -1,0 +1,538 @@
+{
+ "title": "D-Day",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {},
+ "scenes": [
+  {
+   "say": "Before D-Day, General Eisenhower secretly wrote this note... in case the invasion failed.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/dday/failure_note.jpg",
+   "f0": [
+    0.5,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.36
+   ],
+   "zoom": [
+    1.2,
+    1.35
+   ],
+   "banner": "EISENHOWER'S SECRET NOTE"
+  },
+  {
+   "say": "It ends: If any blame or fault attaches to the attempt, it is mine alone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/dday/failure_note.jpg",
+   "f0": [
+    0.5,
+    0.72
+   ],
+   "f1": [
+    0.5,
+    0.78
+   ],
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "banner": "\"IT IS MINE ALONE\""
+  },
+  {
+   "say": "June 6th, 1944. The largest seaborne invasion in history.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/deck.jpg",
+   "f0": [
+    0.45,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "banner": "D-DAY \u00b7 JUNE 6, 1944"
+  },
+  {
+   "say": "Nearly 7,000 ships and landing craft cross the English Channel, toward five beaches in Normandy.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "channel",
+   "f0": [
+    -0.85,
+    50.0
+   ],
+   "f1": [
+    -0.85,
+    49.85
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "cities": {
+    "PORTSMOUTH": [
+     -1.09,
+     50.8
+    ]
+   },
+   "paths": [
+    [
+     [
+      -1.09,
+      50.78
+     ],
+     [
+      -1.15,
+      50.45
+     ],
+     [
+      -1.18,
+      49.42
+     ]
+    ],
+    [
+     [
+      -1.09,
+      50.78
+     ],
+     [
+      -1.15,
+      50.45
+     ],
+     [
+      -0.87,
+      49.37
+     ]
+    ],
+    [
+     [
+      -1.09,
+      50.78
+     ],
+     [
+      -1.15,
+      50.45
+     ],
+     [
+      -0.57,
+      49.34
+     ]
+    ],
+    [
+     [
+      -1.09,
+      50.78
+     ],
+     [
+      -1.15,
+      50.45
+     ],
+     [
+      -0.43,
+      49.33
+     ]
+    ],
+    [
+     [
+      -1.09,
+      50.78
+     ],
+     [
+      -1.15,
+      50.45
+     ],
+     [
+      -0.3,
+      49.29
+     ]
+    ]
+   ],
+   "paths_t": [
+    0.3,
+    3.2
+   ],
+   "pins": [
+    [
+     -1.18,
+     49.42,
+     "UTAH",
+     3.0
+    ],
+    [
+     -0.87,
+     49.37,
+     "OMAHA",
+     3.25
+    ],
+    [
+     -0.57,
+     49.34,
+     "GOLD",
+     3.5
+    ],
+    [
+     -0.43,
+     49.33,
+     "JUNO",
+     3.75
+    ],
+    [
+     -0.3,
+     49.29,
+     "SWORD",
+     4.0
+    ]
+   ],
+   "label": "NORMANDY, FRANCE"
+  },
+  {
+   "say": "Overnight, thousands of paratroopers drop behind enemy lines.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/balloons.jpg",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.55,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 30,
+    "to": 60,
+    "fmt": "clock",
+    "label": "JUNE 6, 1944",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "At dawn, battleships and destroyers pound the coast.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/destroyer.jpg",
+   "f0": [
+    0.55,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.3,
+   "counter": {
+    "from": 330,
+    "to": 350,
+    "fmt": "clock",
+    "label": "JUNE 6, 1944",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "6:30 AM. The first landing craft hit the beaches.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/approaching.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 380,
+    "to": 390,
+    "fmt": "clock",
+    "label": "JUNE 6, 1944",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "Omaha Beach is the deadliest. Men wade ashore into machine-gun fire.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/jaws.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.25,
+   "counter": {
+    "from": 390,
+    "to": 480,
+    "fmt": "clock",
+    "label": "JUNE 6, 1944",
+    "t0": 0.2,
+    "alarm": true
+   }
+  },
+  {
+   "say": "By nightfall, the Allies had a foothold in France.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/beachhead.jpg",
+   "f0": [
+    0.45,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 480,
+    "to": 1290,
+    "fmt": "clock",
+    "label": "JUNE 6, 1944",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "More than 150,000 troops landed in a single day.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/lcis.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "counter": {
+    "from": 0,
+    "to": 156000,
+    "label": "TROOPS LANDED IN ONE DAY",
+    "t0": 0.2
+   }
+  },
+  {
+   "say": "Thousands paid with their lives. But the liberation of Europe had begun.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/dday/omaha_sea.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "THE BEGINNING OF THE END"
+  },
+  {
+   "say": "And Eisenhower's note? It was never needed. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.55,
+   "visual": "cinema",
+   "image": "assets/dday/failure_note.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "NEVER NEEDED"
+  }
+ ]
+}

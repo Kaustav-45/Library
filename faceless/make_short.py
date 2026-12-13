@@ -1720,6 +1720,9 @@ REGIONS = {
     'alaska': dict(box=(-175.0, -140.0, 62.0, 76.0), coast='assets/bay/coast_ak.json', lat0=69.0, k=3.0, style='arctic',
                    cities={'POINT BARROW': (-156.79, 71.29)},
                    seas=[('Arctic Ocean', -155.0, 72.9), ('Chukchi Sea', -168.0, 70.0), ('Beaufort Sea', -146.0, 71.4), ('ALASKA', -153.0, 67.5), ('SIBERIA', -172.0, 66.6)]),
+    'channel': dict(box=(-3.2, 1.2, 48.9, 51.1), coast='assets/dday/coast_ch.json', lat0=50.0, k=8.0, style='desert',
+                    cities={'PORTSMOUTH': (-1.09, 50.8), 'WEYMOUTH': (-2.45, 50.61)},
+                    seas=[('ENGLAND', -1.6, 51.0), ('FRANCE', 0.3, 49.0), ('English Channel', -1.0, 50.1)]),
     'med': dict(box=(10.0, 27.5, 23.5, 42.5), coast='assets/lbg/coast.json', lat0=33.0, k=3.2, style='desert',
                 cities={'NAPLES': (14.27, 40.85), 'SOLUCH BASE': (20.25, 31.87)},
                 seas=[('Mediterranean Sea', 17.6, 35.2), ('LIBYA', 15.8, 29.6), ('SAHARA DESERT', 21.0, 27.2), ('ITALY', 16.3, 41.2), ('Sicily', 14.1, 37.55)]),
@@ -1800,6 +1803,16 @@ def geo_map(img, sc, lt, tt):
                 u = (tot - acc) / max(l, 1e-6); out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); break
         return out
     sprite_at = None
+    for pi_, pth in enumerate(sc.get('paths', [])):                     # several routes drawn at once (no sprite)
+        pts_ = [T(*q) for q in pth]; k0_, k1_ = sc.get('paths_t', (0.3, 3.0)); kp_ = ease((lt - k0_ - pi_ * 0.15) / (k1_ - k0_))
+        if kp_ <= 0: continue
+        tr_ = along(pts_, kp_)
+        for j in range(len(tr_) - 1):
+            a_, b_ = tr_[j], tr_[j + 1]; L_ = math.dist(a_, b_); n_ = max(1, int(L_ / 24))
+            for q in range(0, n_, 2):
+                u0, u1 = q / n_, min(1, (q + 1) / n_)
+                d.line([(a_[0] + (b_[0] - a_[0]) * u0, a_[1] + (b_[1] - a_[1]) * u0), (a_[0] + (b_[0] - a_[0]) * u1, a_[1] + (b_[1] - a_[1]) * u1)], fill=(255, 214, 90, 255), width=7)
+        hx_, hy_ = tr_[-1]; d.ellipse([hx_ - 9, hy_ - 9, hx_ + 9, hy_ + 9], fill=(255, 236, 190, 255))
     if sc.get('flight'):
         pts = [T(*q) for q in sc['flight']]; k0, k1 = sc.get('flight_t', (0.3, 3.0)); kf = ease((lt - k0) / (k1 - k0)) if k1 > k0 else 1
         if sc.get('flight_done'): kf = 1.0

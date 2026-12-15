@@ -1,0 +1,489 @@
+{
+ "title": "Pompeii",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Pliny": "Plinny"
+ },
+ "scenes": [
+  {
+   "say": "These aren't statues. They're the shapes of real people, frozen the moment a volcano buried their city.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/casts_met.jpg",
+   "f0": [
+    0.35,
+    0.4
+   ],
+   "f1": [
+    0.42,
+    0.42
+   ],
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "banner": "POMPEII \u00b7 YEAR 79"
+  },
+  {
+   "say": "Pompeii was a busy Roman city, in the shadow of Mount Vesuvius.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/sommer1865.jpg",
+   "f0": [
+    0.55,
+    0.3
+   ],
+   "f1": [
+    0.6,
+    0.32
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "MOUNT VESUVIUS"
+  },
+  {
+   "say": "Around midday, in the year 79, Vesuvius exploded.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "naples",
+   "f0": [
+    14.42,
+    40.79
+   ],
+   "f1": [
+    14.43,
+    40.79
+   ],
+   "zoom": [
+    1.3,
+    1.6
+   ],
+   "hot": [
+    "VESUVIUS"
+   ],
+   "cities": {
+    "VESUVIUS": [
+     14.426,
+     40.821
+    ],
+    "POMPEII": [
+     14.485,
+     40.749
+    ]
+   },
+   "counter": {
+    "from": 718,
+    "to": 720,
+    "fmt": "clock",
+    "label": "POMPEII \u00b7 YEAR 79",
+    "t0": 0.2,
+    "alarm": false
+   },
+   "label": "MIDDAY \u00b7 YEAR 79"
+  },
+  {
+   "say": "Across the bay, a teenager named Pliny watched a giant cloud rise, shaped like an umbrella pine.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/navy1944.jpg",
+   "f0": [
+    0.5,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.3
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "VESUVIUS ERUPTING (1944 PHOTO)"
+  },
+  {
+   "say": "The wind carried the ash straight toward Pompeii.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "naples",
+   "f0": [
+    14.45,
+    40.76
+   ],
+   "f1": [
+    14.46,
+    40.75
+   ],
+   "zoom": [
+    1.4,
+    1.5
+   ],
+   "cities": {
+    "VESUVIUS": [
+     14.426,
+     40.821
+    ],
+    "POMPEII": [
+     14.485,
+     40.749
+    ]
+   },
+   "hot": [
+    "POMPEII"
+   ],
+   "poly": [
+    [
+     14.426,
+     40.821
+    ],
+    [
+     14.62,
+     40.72
+    ],
+    [
+     14.56,
+     40.64
+    ]
+   ],
+   "poly_t": 0.3,
+   "counter": {
+    "from": 720,
+    "to": 1020,
+    "fmt": "clock",
+    "label": "POMPEII \u00b7 YEAR 79",
+    "t0": 0.2,
+    "alarm": false
+   },
+   "label": "ASH CLOUD"
+  },
+  {
+   "say": "Stones and ash rained down for hours. Roofs collapsed. People fled, or hid inside.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/pompeii/bryullov.jpg",
+   "f0": [
+    0.35,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "shake": 0.2,
+   "counter": {
+    "from": 1020,
+    "to": 1380,
+    "fmt": "clock",
+    "label": "POMPEII \u00b7 YEAR 79",
+    "t0": 0.2,
+    "alarm": false
+   }
+  },
+  {
+   "say": "Pliny's uncle sailed across the bay to rescue people. He never came back.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "naples",
+   "f0": [
+    14.28,
+    40.75
+   ],
+   "f1": [
+    14.3,
+    40.74
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "cities": {
+    "MISENUM": [
+     14.08,
+     40.785
+    ],
+    "VESUVIUS": [
+     14.426,
+     40.821
+    ],
+    "STABIAE": [
+     14.48,
+     40.7
+    ]
+   },
+   "flight": [
+    [
+     14.08,
+     40.785
+    ],
+    [
+     14.25,
+     40.74
+    ],
+    [
+     14.48,
+     40.7
+    ]
+   ],
+   "flight_t": [
+    0.3,
+    3.0
+   ],
+   "label": "PLINY THE ELDER'S RESCUE"
+  },
+  {
+   "say": "Then, early the next morning, a wave of burning gas and ash rushed down the mountain.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.45,
+   "visual": "cinema",
+   "image": "assets/pompeii/night1944.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "shake": 0.3,
+   "counter": {
+    "from": 1380,
+    "to": 1860,
+    "fmt": "clock",
+    "label": "POMPEII \u00b7 YEAR 79",
+    "t0": 0.2,
+    "alarm": true
+   }
+  },
+  {
+   "say": "It reached Pompeii in minutes. Those still in the city had no chance.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/casts1873a.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.45,
+    0.52
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "THE NEXT MORNING"
+  },
+  {
+   "say": "Pompeii vanished under meters of ash, and was lost for 1,700 years.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/ruins1944.jpg",
+   "f0": [
+    0.5,
+    0.6
+   ],
+   "f1": [
+    0.55,
+    0.58
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "LOST FOR 1,700 YEARS"
+  },
+  {
+   "say": "In the 1800s, diggers found hollow spaces in the ash, left by bodies. They filled them with plaster.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/dog.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.42
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "PLASTER CASTS \u00b7 1860s"
+  },
+  {
+   "say": "That's why we can still see them today. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/pompeii/casts1873b.jpg",
+   "f0": [
+    0.45,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "FROZEN IN TIME"
+  }
+ ]
+}

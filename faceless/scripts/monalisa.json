@@ -1,0 +1,448 @@
+{
+ "title": "Mona Lisa",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Peruggia": "Peh-roo-jah",
+  "Vincenzo": "Vinchentso"
+ },
+ "scenes": [
+  {
+   "say": "In 1911, someone stole the Mona Lisa. And that crime is the only reason you know her name.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/monalisa.jpg",
+   "f0": [
+    0.5,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.32
+   ],
+   "zoom": [
+    1.25,
+    1.05
+   ],
+   "banner": "STOLEN \u00b7 1911"
+  },
+  {
+   "say": "Back then, she was just one painting among thousands in the Louvre. Most people had never heard of her.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/monalisa.jpg",
+   "f0": [
+    0.5,
+    0.6
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "banner": "THE LOUVRE \u00b7 PARIS"
+  },
+  {
+   "say": "The thief was Vincenzo Peruggia, a handyman who had worked at the Louvre, fitting glass over its paintings.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/peruggia1.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.38
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "VINCENZO PERUGGIA"
+  },
+  {
+   "say": "On a Monday morning, when the museum was closed, he stepped out dressed like a worker in a white smock.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/excelsior.jpg",
+   "f0": [
+    0.27,
+    0.3
+   ],
+   "f1": [
+    0.27,
+    0.28
+   ],
+   "zoom": [
+    2.6,
+    2.9
+   ],
+   "banner": "MONDAY \u00b7 AUGUST 21, 1911"
+  },
+  {
+   "say": "He lifted the painting off the wall, pulled it from its frame, and hid it under his smock.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/stealing.jpg",
+   "f0": [
+    0.2,
+    0.12
+   ],
+   "f1": [
+    0.2,
+    0.14
+   ],
+   "zoom": [
+    2.4,
+    2.7
+   ]
+  },
+  {
+   "say": "Then he simply walked out the door.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/stealing.jpg",
+   "f0": [
+    0.27,
+    0.92
+   ],
+   "f1": [
+    0.25,
+    0.9
+   ],
+   "zoom": [
+    2.6,
+    2.9
+   ]
+  },
+  {
+   "say": "Nobody noticed until the next day. All that was left were four iron pegs on the wall.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/empty_wall.jpg",
+   "f0": [
+    0.5,
+    0.55
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "THE EMPTY WALL"
+  },
+  {
+   "say": "The theft made headlines around the world. Huge crowds lined up, just to stare at the empty space.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/excelsior.jpg",
+   "f0": [
+    0.5,
+    0.25
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "FRONT PAGE NEWS"
+  },
+  {
+   "say": "Police even questioned the thief. Then they let him go.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/peruggia2.jpg",
+   "f0": [
+    0.75,
+    0.35
+   ],
+   "f1": [
+    0.72,
+    0.35
+   ],
+   "zoom": [
+    1.5,
+    1.7
+   ],
+   "banner": "POLICE RECORD"
+  },
+  {
+   "say": "For two years, the Mona Lisa sat hidden in a trunk in his Paris room. Then he took her to Florence, to sell.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "europe",
+   "f0": [
+    6.8,
+    47.0
+   ],
+   "f1": [
+    6.85,
+    46.9
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "cities": {
+    "PARIS": [
+     2.35,
+     48.86
+    ],
+    "FLORENCE": [
+     11.25,
+     43.77
+    ]
+   },
+   "flight": [
+    [
+     2.35,
+     48.86
+    ],
+    [
+     5.0,
+     46.9
+    ],
+    [
+     8.6,
+     45.4
+    ],
+    [
+     11.25,
+     43.77
+    ]
+   ],
+   "flight_t": [
+    1.6,
+    3.8
+   ],
+   "hot": [
+    "FLORENCE"
+   ],
+   "label": "PARIS TO FLORENCE \u00b7 1913"
+  },
+  {
+   "say": "But the art dealer he met called the police. The Mona Lisa was found.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/found1913.jpg",
+   "f0": [
+    0.5,
+    0.22
+   ],
+   "f1": [
+    0.5,
+    0.25
+   ],
+   "zoom": [
+    1.4,
+    1.6
+   ],
+   "flash": 0.0,
+   "counter": {
+    "from": 700,
+    "to": 843,
+    "label": "DAYS MISSING",
+    "t0": 0.1,
+    "t1": 0.8
+   }
+  },
+  {
+   "say": "When she came home to the Louvre, she wasn't just a painting anymore. She was a superstar.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/monalisa.jpg",
+   "f0": [
+    0.5,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.3
+   ],
+   "zoom": [
+    1.05,
+    1.3
+   ],
+   "banner": "HOME AGAIN \u00b7 1914"
+  },
+  {
+   "say": "And the thief who made her famous? He spent only months in jail. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/monalisa/peruggia1.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "banner": "THE MAN WHO MADE HER FAMOUS"
+  }
+ ]
+}

@@ -32,6 +32,11 @@ def set_layout(name, spec):
         LAYOUT.update(cy=500, cap=132, cw=980, cn=3, voy=150)
     LAYOUT['grain'] = spec.get('grain', LAYOUT['grain']); LAYOUT['crf'] = spec.get('crf', LAYOUT['crf'])
     LAYOUT['safe'] = spec.get('safe', False)       # gentler zoom, labels kept above the Shorts UI
+    # captions: 'lower' puts smaller captions in the lower-middle safe zone (above the Shorts title/buttons,
+    # off faces), and moves banners, map labels and counters up top so the picture stays clear
+    LAYOUT['lower'] = spec.get('captions') == 'lower'
+    if LAYOUT['lower'] and LAYOUT['fast']:
+        LAYOUT.update(cy=1190, cap=96, cw=900, cn=4)
     LAYOUT['maxrate'] = spec.get('maxrate')        # e.g. "5800k" caps the video bitrate (and so the file size)
 HERE = os.path.dirname(os.path.abspath(__file__))
 BG0, BG1 = (27, 22, 17), (48, 37, 26)
@@ -1863,7 +1868,7 @@ def geo_map(img, sc, lt, tt):
             r = 34 + 14 * (0.5 + 0.5 * math.sin(lt * 6)); d.ellipse([x - r, y - r, x + r, y + r], fill=RED + (90,))
         r = 15 * p; d.ellipse([x - r, y - r, x + r, y + r], fill=(RED if nm in hot else INK) + (255,), outline=CREAM + (255,), width=4)
         text_c(d, (x, y - 50), nm, font('anton', 50 * p), CREAM + (255,), stroke=6, sfill=INK)
-    p = back((lt - 0.4) / 0.4); ly_ = 1300 if LAYOUT.get('safe') else 1545
+    p = back((lt - 0.4) / 0.4); ly_ = 330 if LAYOUT.get('lower') else (1300 if LAYOUT.get('safe') else 1545)
     if p > 0.02 and sc.get('label'):
         lw = d.textlength(sc['label'], font=font('anton', 56)) / 2 + 44
         d.rounded_rectangle([FW / 2 - lw * p, ly_ - 48, FW / 2 + lw * p, ly_ + 48], 26, fill=RED + (240,))
@@ -3918,7 +3923,7 @@ def caption(d, words, times, t):
     widths = [d.textlength(words[i].upper() + ' ', font=f) for i in chunk]
     x = LAYOUT['cx'] - (sum(widths) - d.textlength(' ', font=f)) / 2; y = LAYOUT['cy']
     for i, w in zip(chunk, widths):
-        d.text((x, y), words[i].upper(), font=f, fill=GOLD if i == cur else CREAM, anchor='lm', stroke_width=9 if LAYOUT.get('fast') else 7, stroke_fill=INK)
+        d.text((x, y), words[i].upper(), font=f, fill=GOLD if i == cur else CREAM, anchor='lm', stroke_width=(7 if LAYOUT.get('lower') else 9) if LAYOUT.get('fast') else 7, stroke_fill=INK)
         x += w
 
 # ---------- main ----------
@@ -3945,7 +3950,10 @@ def cine_overlays():
         u, v = xx / (RW / 4) - 0.5, yy / (RH / 4) - 0.5
         r = np.sqrt((u / 0.62) ** 2 + (v / 0.7) ** 2)
         a = np.clip((r - 0.55) / 0.55, 0, 1) ** 1.4 * 215
-        top = np.clip(1 - (yy / (RH / 4)) / 0.36, 0, 1) ** 1.3 * 170                # darker behind the captions
+        if LAYOUT.get('lower'):                                                   # soft band behind lower captions
+            top = np.exp(-(((yy / (RH / 4)) - LAYOUT['cy'] / FH) / 0.06) ** 2) * 120 + np.clip(1 - (yy / (RH / 4)) / 0.2, 0, 1) * 90
+        else:
+            top = np.clip(1 - (yy / (RH / 4)) / 0.36, 0, 1) ** 1.3 * 170                # darker behind the captions
         bot = np.clip(((yy / (RH / 4)) - 0.78) / 0.22, 0, 1) ** 1.5 * 150
         alpha = np.clip(a + top + bot, 0, 235).astype(np.uint8)
         vig = np.zeros((RH // 4, RW // 4, 4), np.uint8); vig[..., :3] = np.array(BG0) // 3; vig[..., 3] = alpha
@@ -4029,7 +4037,7 @@ def cinema(img, sc, lt, tt):
     if sc.get('counter'):                                               # a big number counting up (days, miles...)
         cn = sc['counter']; k_ = ease((lt - cn.get('t0', 0.2)) / max(0.1, cn.get('t1', 3.0) - cn.get('t0', 0.2)))
         val = int(round(cn['from'] + (cn['to'] - cn['from']) * k_)); pfx = cn.get('prefix', '')
-        lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = SD(ImageDraw.Draw(lay)); yc = cn.get('y', 1250)
+        lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = SD(ImageDraw.Draw(lay)); yc = cn.get('y', 560 if LAYOUT.get('lower') else 1250)
         ld.rounded_rectangle([W / 2 - 330, yc - 140, W / 2 + 330, yc + 115], 40, fill=INK + (200,))
         if cn.get('fmt') == 'clock':                                       # minutes since midnight -> 11:40 PM
             hh, mm = (val // 60) % 24, val % 60; shown = f"{(hh % 12) or 12}:{mm:02d} {'AM' if hh < 12 else 'PM'}"
@@ -4050,7 +4058,7 @@ def cinema(img, sc, lt, tt):
         p = back((lt - 0.5) / 0.4)
         if p > 0.02:
             d = SD(ImageDraw.Draw(img)); cxm = W / 2
-            by = 1300 if LAYOUT.get('safe') else 1475
+            by = 330 if LAYOUT.get('lower') else (1300 if LAYOUT.get('safe') else 1475)
             bw = min(480, d.textlength(sc['banner'], font=font('anton', 66)) / 2 + 50)
             d.rounded_rectangle([cxm - bw * p, by - 55, cxm + bw * p, by + 55], 34, fill=RED)
             if p > 0.8: text_c(d, (cxm, by), sc['banner'], font('anton', 66), CREAM)

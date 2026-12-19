@@ -1731,6 +1731,9 @@ REGIONS = {
     'europe': dict(box=(-7.0, 20.0, 37.0, 55.0), coast='assets/monalisa/coast_eu.json', lat0=46.0, k=1.45, style='desert',
                    cities={'PARIS': (2.35, 48.86), 'FLORENCE': (11.25, 43.77)},
                    seas=[('FRANCE', 2.0, 46.6), ('ITALY', 12.6, 42.7), ('Mediterranean Sea', 5.5, 42.3), ('Alps', 7.6, 45.7)]),
+    'egypt': dict(box=(24.0, 37.5, 17.0, 32.6), coast='assets/tut/coast_eg.json', rivers='assets/tut/rivers_eg.json', lat0=27.0, k=2.0, style='desert',
+                  cities={'CAIRO': (31.24, 30.04), 'VALLEY OF THE KINGS': (32.60, 25.74)},
+                  seas=[('Mediterranean Sea', 28.5, 32.1), ('Red Sea', 35.6, 24.6), ('EGYPT', 28.0, 26.0), ('Nile', 32.2, 27.6)]),
     'naples': dict(box=(13.75, 14.85, 40.35, 41.15), coast='assets/pompeii/coast_naples.json', lat0=40.75, k=32.0, style='desert',
                    cities={'VESUVIUS': (14.426, 40.821), 'POMPEII': (14.485, 40.749)},
                    seas=[('Bay of Naples', 14.18, 40.72), ('Capri', 14.24, 40.56)]),
@@ -1772,6 +1775,10 @@ def geo_base(name):
             paper = np.array(mix(CREAM, GOLD, 0.35), np.float32)[None, None] * (0.9 + 0.1 * noise)
         small.paste(Image.fromarray(np.clip(paper, 0, 255).astype(np.uint8)), (0, 0), land)
         small.paste(Image.new('RGB', (Wb, Hb), mix(INK, (90, 60, 30), 0.4)), (0, 0), land.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(5)))
+        if R.get('rivers'):                                             # real river lines (e.g. the Nile)
+            rd = ImageDraw.Draw(small)
+            for ln in json.load(open(os.path.join(HERE, R['rivers']))):
+                rd.line([geo_px(R, *pt) for pt in ln], fill=tuple(int(v) for v in sea), width=R.get('river_w', 7), joint='curve')
         _geo[key] = small
     return _geo[key]
 

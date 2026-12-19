@@ -1,0 +1,8 @@
+# Balto images (public domain, via Wikimedia Commons)
+- balto.jpg: Balto, 1925 (PD-1923 / PD-US-expired)
+- kaasen_balto.jpg: Gunnar Kaasen with Balto (PD)
+- kaasen_seattle.jpg: Gunnar Kaasen and Balto, Seattle, March 21, 1925 (MOHAI 4619, PD-US-expired)
+- balto_key.jpg: Balto given a key to the city, Seattle, March 22, 1925 (MOHAI 4351, PD-US-expired)
+- seppala1927.jpg: Leonhard Seppala with three of his sled dogs, March 1927 (MOHAI 5752, PD-US-expired)
+- nome1915.jpg: Crowd in Nome around Seppala's dogsled, 1915 (PD-1923)
+- fund.jpg: "Save Balto" fund appeal coupon, Cleveland, 1927 (PD)

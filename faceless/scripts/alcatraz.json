@@ -1,0 +1,423 @@
+{
+ "title": "Alcatraz",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {},
+ "captions": "lower",
+ "scenes": [
+  {
+   "say": "This fake head fooled the guards of America's toughest prison. The real man was already gone.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/dummy_morris.jpg",
+   "f0": [
+    0.33,
+    0.5
+   ],
+   "f1": [
+    0.35,
+    0.5
+   ],
+   "zoom": [
+    1.15,
+    1.0
+   ],
+   "banner": "ALCATRAZ \u00b7 1962"
+  },
+  {
+   "say": "Alcatraz sat on a rock in San Francisco Bay, surrounded by freezing water. They called it escape proof.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/habs_cellhouse.jpg",
+   "f0": [
+    0.4,
+    0.5
+   ],
+   "f1": [
+    0.6,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "banner": "ALCATRAZ ISLAND"
+  },
+  {
+   "say": "But a prisoner named Frank Morris had a plan.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/morris.jpg",
+   "f0": [
+    0.5,
+    0.35
+   ],
+   "f1": [
+    0.5,
+    0.33
+   ],
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "banner": "FRANK MORRIS"
+  },
+  {
+   "say": "He teamed up with two brothers, John and Clarence Anglin.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/john.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.38
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "JOHN ANGLIN"
+  },
+  {
+   "say": "For months, they dug through the walls of their cells around the air vents, using spoons and stolen tools.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/vent.jpg",
+   "f0": [
+    0.6,
+    0.5
+   ],
+   "f1": [
+    0.55,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "THE CELL"
+  },
+  {
+   "say": "They hid the holes behind fake vent grilles.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/alcatraz/grid1962.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "FAKE VENT GRILLE"
+  },
+  {
+   "say": "And they built these. Heads made from soap, toilet paper and real hair, to fool the guards at night.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/dummies_tall.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "banner": "DUMMY HEADS"
+  },
+  {
+   "say": "On the night of June 11, 1962, they climbed to the roof, and slipped into the bay on a raft made from more than fifty raincoats.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "sfbay",
+   "f0": [
+    -122.43,
+    37.835
+   ],
+   "f1": [
+    -122.43,
+    37.84
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "cities": {
+    "ALCATRAZ": [
+     -122.4229,
+     37.8267
+    ],
+    "ANGEL ISLAND": [
+     -122.432,
+     37.862
+    ]
+   },
+   "hot": [
+    "ALCATRAZ"
+   ],
+   "flight": [
+    [
+     -122.4229,
+     37.8275
+    ],
+    [
+     -122.424,
+     37.838
+    ],
+    [
+     -122.43,
+     37.852
+    ]
+   ],
+   "flight_t": [
+    2.5,
+    6.5
+   ],
+   "label": "JUNE 11, 1962"
+  },
+  {
+   "say": "The next morning, guards found the dummy heads in their beds.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/dummy_morris.jpg",
+   "f0": [
+    0.3,
+    0.5
+   ],
+   "f1": [
+    0.3,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "banner": "JUNE 12, 1962",
+   "flash": 0.0
+  },
+  {
+   "say": "The FBI hunted them for years. A paddle and pieces of their gear were found. The men never were.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/wanted.jpg",
+   "f0": [
+    0.5,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "banner": "WANTED BY FBI"
+  },
+  {
+   "say": "In 1979, the FBI closed the case. But the U.S. Marshals still have it open, even today.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/clarence.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "CLARENCE ANGLIN",
+   "counter": {
+    "from": 0,
+    "to": 64,
+    "label": "YEARS MISSING",
+    "t0": 0.3,
+    "t1": 3.5,
+    "y": 900
+   }
+  },
+  {
+   "say": "So did they drown in the bay, or did they make it? Tell me in the comments. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/alcatraz/dummy_morris.jpg",
+   "f0": [
+    0.33,
+    0.5
+   ],
+   "f1": [
+    0.33,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "DID THEY MAKE IT?"
+  }
+ ]
+}

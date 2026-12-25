@@ -1,0 +1,429 @@
+{
+ "title": "Sergeant Stubby",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Conroy": "Konroy"
+ },
+ "captions": "lower",
+ "scenes": [
+  {
+   "say": "In 1917, a stray puppy wandered into an army camp. A year later, he was a sergeant, and a war hero.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby3.jpg",
+   "f0": [
+    0.45,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.35,
+    1.05
+   ],
+   "banner": "SERGEANT STUBBY"
+  },
+  {
+   "say": "He was a little brindle dog with a stubby tail, and soldiers training at Yale took him in.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby1_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.48,
+    0.4
+   ],
+   "zoom": [
+    1.3,
+    1.5
+   ],
+   "banner": "NEW HAVEN \u00b7 1917"
+  },
+  {
+   "say": "A soldier named Robert Conroy fell in love with him. The men even taught him to salute.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/kearney_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "ARMY CAMP"
+  },
+  {
+   "say": "When the unit shipped out to France, Conroy hid the dog under his coat, and smuggled him onto the ship.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "atlantic",
+   "f0": [
+    -60.0,
+    44.0
+   ],
+   "f1": [
+    -14.0,
+    46.0
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "cities": {
+    "NEW HAVEN": [
+     -72.93,
+     41.31
+    ],
+    "FRANCE": [
+     -2.2,
+     47.27
+    ]
+   },
+   "hot": [
+    "FRANCE"
+   ],
+   "flight": [
+    [
+     -72.93,
+     41.31
+    ],
+    [
+     -50.0,
+     45.5
+    ],
+    [
+     -25.0,
+     48.0
+    ],
+    [
+     -2.2,
+     47.27
+    ]
+   ],
+   "flight_t": [
+    1.0,
+    5.5
+   ],
+   "label": "SMUGGLED TO FRANCE"
+  },
+  {
+   "say": "Stubby went all the way to the front lines with the 102nd Infantry.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/chow_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.55,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "FRONT LINE \u00b7 FRANCE"
+  },
+  {
+   "say": "He served through seventeen battles. He warned men of incoming shells, and found the wounded in no man's land.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/stubby/chow_tall.jpg",
+   "f0": [
+    0.3,
+    0.36
+   ],
+   "f1": [
+    0.36,
+    0.36
+   ],
+   "zoom": [
+    1.5,
+    1.7
+   ],
+   "counter": {
+    "from": 0,
+    "to": 17,
+    "label": "BATTLES",
+    "t0": 0.3,
+    "t1": 3.0,
+    "y": 420
+   }
+  },
+  {
+   "say": "He was wounded by a German grenade. And after he healed, he went straight back to the front.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.7,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby1_tall.jpg",
+   "f0": [
+    0.42,
+    0.33
+   ],
+   "f1": [
+    0.42,
+    0.33
+   ],
+   "zoom": [
+    1.5,
+    1.75
+   ],
+   "banner": "WOUNDED",
+   "flash": 0.0
+  },
+  {
+   "say": "Then one day, he caught a German spy, and bit him and held on until the soldiers came.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby3.jpg",
+   "f0": [
+    0.35,
+    0.3
+   ],
+   "f1": [
+    0.35,
+    0.3
+   ],
+   "zoom": [
+    1.3,
+    1.55
+   ],
+   "banner": "HE CAUGHT A SPY",
+   "shake": 0.4
+  },
+  {
+   "say": "For that, he was promoted to sergeant. Reportedly the first dog ever given a rank in the U.S. Army.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby3.jpg",
+   "f0": [
+    0.6,
+    0.45
+   ],
+   "f1": [
+    0.6,
+    0.5
+   ],
+   "zoom": [
+    1.25,
+    1.45
+   ],
+   "banner": "SERGEANT"
+  },
+  {
+   "say": "After the war, General John Pershing himself pinned a gold medal on him.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/pershing_tall.jpg",
+   "f0": [
+    0.3,
+    0.42
+   ],
+   "f1": [
+    0.35,
+    0.42
+   ],
+   "zoom": [
+    1.3,
+    1.5
+   ],
+   "banner": "GENERAL PERSHING"
+  },
+  {
+   "say": "Stubby stayed by Conroy's side for the rest of his life, until he passed away in 1926.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.6,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby1_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "banner": "1926"
+  },
+  {
+   "say": "Today, he still stands in the Smithsonian. A stray nobody wanted, who became a hero. Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/stubby/stubby3.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "A TRUE HERO"
+  }
+ ]
+}

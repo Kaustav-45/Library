@@ -1,0 +1,459 @@
+{
+ "title": "Cher Ami",
+ "style": "fast",
+ "gap": 0.12,
+ "voice": "kokoro:am_michael",
+ "speed": 1.0,
+ "grain": 4.0,
+ "maxrate": "24M",
+ "transitions": true,
+ "palette": {
+  "bg0": [
+   18,
+   12,
+   8
+  ],
+  "bg1": [
+   80,
+   52,
+   24
+  ],
+  "bg2": [
+   120,
+   84,
+   34
+  ],
+  "text": [
+   255,
+   246,
+   224
+  ],
+  "headline": [
+   255,
+   212,
+   60
+  ],
+  "accent": [
+   180,
+   50,
+   34
+  ],
+  "ink": [
+   20,
+   12,
+   6
+  ],
+  "line": [
+   150,
+   110,
+   60
+  ],
+  "liquid": [
+   52,
+   80,
+   104
+  ],
+  "steel": [
+   176,
+   160,
+   136
+  ],
+  "glow": [
+   255,
+   170,
+   60
+  ],
+  "pop": [
+   [
+    255,
+    212,
+    60
+   ],
+   [
+    255,
+    170,
+    90
+   ],
+   [
+    255,
+    246,
+    224
+   ],
+   [
+    230,
+    120,
+    60
+   ],
+   [
+    250,
+    220,
+    150
+   ]
+  ],
+  "bokeh": [
+   [
+    255,
+    196,
+    110
+   ]
+  ]
+ },
+ "smooth": true,
+ "safe": true,
+ "pron": {
+  "Croix de Guerre": "Kwah duh Gair",
+  "Cher Ami": "Shair Ah-mee"
+ },
+ "captions": "lower",
+ "scenes": [
+  {
+   "say": "This little pigeon was shot, blinded in one eye, and nearly lost a leg. And he still delivered his message.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/cherami2.jpg",
+   "f0": [
+    0.5,
+    0.3
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.4,
+    1.1
+   ],
+   "banner": "CHER AMI \u00b7 1918"
+  },
+  {
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "argonne",
+   "say": "October, 1918. The Argonne Forest, France. More than five hundred American soldiers were trapped behind German lines.",
+   "f0": [
+    4.94,
+    49.27
+   ],
+   "f1": [
+    4.94,
+    49.24
+   ],
+   "zoom": [
+    1.3,
+    1.0
+   ],
+   "cities": {
+    "LOST BATTALION": [
+     4.94,
+     49.27
+    ]
+   },
+   "hot": [
+    "LOST BATTALION"
+   ],
+   "label": "ARGONNE FOREST"
+  },
+  {
+   "say": "They became known as the Lost Battalion. Surrounded on every side. Almost no food. Almost no water.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/lb2_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "THE LOST BATTALION"
+  },
+  {
+   "say": "Then it got worse. Their own American artillery started shelling them, by mistake.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.7,
+   "visual": "cinema",
+   "image": "assets/cherami/lb2_tall.jpg",
+   "f0": [
+    0.4,
+    0.35
+   ],
+   "f1": [
+    0.45,
+    0.35
+   ],
+   "zoom": [
+    1.5,
+    1.7
+   ],
+   "banner": "FRIENDLY FIRE",
+   "shake": 0.6,
+   "flash": 0.0
+  },
+  {
+   "say": "Their only way to call for help was carrier pigeons. One by one, the birds were shot down.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/pig_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "banner": "CARRIER PIGEONS"
+  },
+  {
+   "say": "Only one was left. His name was Cher Ami.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/cherami2.jpg",
+   "f0": [
+    0.5,
+    0.25
+   ],
+   "f1": [
+    0.5,
+    0.25
+   ],
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "banner": "THE LAST BIRD"
+  },
+  {
+   "say": "Their commander, Major Charles Whittlesey, wrote a note. Our own artillery is dropping a barrage directly on us. For heaven's sake, stop it.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.2,
+   "visual": "cinema",
+   "image": "assets/cherami/note.jpg",
+   "f0": [
+    0.5,
+    0.45
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "say": "Cher Ami took off. German soldiers opened fire, and he fell.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.7,
+   "visual": "cinema",
+   "image": "assets/cherami/cherami2.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.2,
+    1.5
+   ],
+   "banner": "SHOT DOWN",
+   "shake": 0.7,
+   "flash": 0.4
+  },
+  {
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.3,
+   "visual": "geo_map",
+   "region": "argonne",
+   "say": "Then, somehow, he rose back into the air, and kept flying.",
+   "f0": [
+    5.07,
+    49.03
+   ],
+   "f1": [
+    5.07,
+    49.03
+   ],
+   "zoom": [
+    1.45,
+    1.45
+   ],
+   "cities": {
+    "LOST BATTALION": [
+     4.94,
+     49.27
+    ],
+    "PIGEON LOFT": [
+     5.19,
+     49.1
+    ]
+   },
+   "hot": [
+    "PIGEON LOFT"
+   ],
+   "flight": [
+    [
+     4.94,
+     49.27
+    ],
+    [
+     5.05,
+     49.2
+    ],
+    [
+     5.19,
+     49.1
+    ]
+   ],
+   "flight_t": [
+    0.4,
+    3.2
+   ],
+   "label": "HE KEPT FLYING"
+  },
+  {
+   "say": "He reached his loft shot through the chest, blind in one eye, his leg hanging by a tendon. The message still attached.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/cherami2.jpg",
+   "f0": [
+    0.5,
+    0.72
+   ],
+   "f1": [
+    0.5,
+    0.7
+   ],
+   "zoom": [
+    1.7,
+    1.9
+   ],
+   "banner": "MESSAGE DELIVERED"
+  },
+  {
+   "say": "Days later, the battalion was finally reached. Of more than five hundred men, only about two hundred walked out.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/lb2_tall.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.55,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "counter": {
+    "from": 554,
+    "to": 194,
+    "label": "MEN WALKED OUT",
+    "t0": 0.3,
+    "t1": 3.4,
+    "y": 420
+   }
+  },
+  {
+   "say": "Army medics saved Cher Ami and carved him a little wooden leg. France awarded him the Croix de Guerre.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/cherami2.jpg",
+   "f0": [
+    0.5,
+    0.5
+   ],
+   "f1": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "banner": "CROIX DE GUERRE"
+  },
+  {
+   "say": "He died in 1919 from his wounds. Today he rests in the Smithsonian. Would you call him a hero? Follow Odd Archive.",
+   "kicker": "",
+   "big": "",
+   "sub": "",
+   "count": false,
+   "colour": 0.4,
+   "visual": "cinema",
+   "image": "assets/cherami/cherami2.jpg",
+   "f0": [
+    0.5,
+    0.4
+   ],
+   "f1": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "banner": "A TRUE HERO"
+  }
+ ]
+}
